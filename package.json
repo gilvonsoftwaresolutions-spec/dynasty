@@ -1,0 +1,36 @@
+{
+  "name": "dynasty-metro",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:libs": "pnpm --filter \"./packages/*\" --filter ./platform --filter \"./modules/*\" build",
+    "lint": "pnpm boundaries && pnpm --filter \"./apps/{restaurant_portal,admin_dashboard}\" lint && pnpm typecheck",
+    "typecheck": "pnpm build:libs && pnpm -r typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm build:libs && pnpm -r test && pnpm test:tools",
+    "test:tools": "node --test \"tools/*.test.mjs\"",
+    "test:integration": "pnpm build:libs && pnpm --filter @dm/api test:integration",
+    "boundaries": "node tools/check-boundaries.mjs",
+    "dev:api": "pnpm build:libs && pnpm --filter @dm/api dev",
+    "dev:worker": "pnpm build:libs && pnpm --filter @dm/worker dev",
+    "dev:restaurant": "pnpm --filter restaurant_portal dev",
+    "dev:admin": "pnpm --filter admin_dashboard dev",
+    "services:up": "docker compose up -d --wait",
+    "services:down": "docker compose down",
+    "db:create": "node --env-file-if-exists=.env db/cli.mjs create",
+    "db:migrate": "node --env-file-if-exists=.env db/cli.mjs migrate",
+    "db:seed": "node --env-file-if-exists=.env db/cli.mjs seed",
+    "db:reset": "node --env-file-if-exists=.env db/cli.mjs reset",
+    "db:setup": "pnpm services:up && pnpm db:reset"
+  },
+  "devDependencies": {
+    "pg": "^8.23.0",
+    "prettier": "^3.10.0",
+    "typescript": "~6.0.3"
+  }
+}

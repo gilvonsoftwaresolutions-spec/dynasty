@@ -1,0 +1,80 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    name: Backend and websites
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_USER: dynasty
+          POSTGRES_PASSWORD: dynasty_local
+          POSTGRES_DB: dynasty_metro
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U dynasty -d dynasty_metro"
+          --health-interval 5s --health-retries 20
+      redis:
+        image: redis:7.4-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 20
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgres://dynasty:dynasty_local@localhost:5432/dynasty_metro
+      REDIS_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Formatting
+        run: pnpm format:check
+      - name: Build
+        run: pnpm build
+      - name: Lint, types and import boundaries
+        run: pnpm lint
+      - name: Unit tests
+        run: pnpm test
+      - name: Migration check (clean database, then run again)
+        run: pnpm db:reset && pnpm db:migrate
+      - name: Integration tests and API contract check
+        run: pnpm test:integration
+
+  flutter:
+    name: Flutter (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [customer_app, provider_app]
+    defaults:
+      run:
+        working-directory: apps/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+
+  all-checks:
+    name: All checks passed
+    if: always()
+    needs: [javascript, flutter]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.javascript.result }}" = success && test "${{ needs.flutter.result }}" = success
