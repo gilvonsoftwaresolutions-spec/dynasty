@@ -125,7 +125,8 @@ class MemoryQueueStore implements QueueStore {
 
 class FakeLocationSource implements LocationSource {
   LocationAccess access = LocationAccess.granted;
-  StreamController<LocationPoint> controller = StreamController<LocationPoint>();
+  StreamController<LocationPoint> controller =
+      StreamController<LocationPoint>();
 
   @override
   Future<LocationAccess> request() async => access;

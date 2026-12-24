@@ -34,15 +34,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
     });
     if (!complete) return;
     unawaited(
-      send(
-        () async {
-          await widget.api.postAuthPasswordForgot(
-            body: identifierBody(_identifier.text),
-          );
-          if (mounted) _openReset();
-        },
-        inputs: const {'email': 'identifier', 'phone': 'identifier'},
-      ),
+      send(() async {
+        await widget.api.postAuthPasswordForgot(
+          body: identifierBody(_identifier.text),
+        );
+        if (mounted) _openReset();
+      }, inputs: const {'email': 'identifier', 'phone': 'identifier'}),
     );
   }
 

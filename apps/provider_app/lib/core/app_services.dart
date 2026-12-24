@@ -25,7 +25,11 @@ class AppServices {
     final publicClient = ApiClient(baseUri: baseUri, transport: http);
     final publicApi = DynastyApi(publicClient.send);
     final session = SessionManager(store: store, api: publicApi);
-    final client = ApiClient(baseUri: baseUri, transport: http, tokens: session);
+    final client = ApiClient(
+      baseUri: baseUri,
+      transport: http,
+      tokens: session,
+    );
     final api = DynastyApi(client.send);
     final controller = SessionController(
       session: session,
@@ -72,8 +76,7 @@ class AppServices {
   /// [publicApi] for an address that must not act twice: the server answers a
   /// repeat with the same [key] as it answered the first time.
   DynastyApi idempotentApi(String key) => DynastyApi(
-    (request) =>
-        _publicClient.send(request.withHeader('idempotency-key', key)),
+    (request) => _publicClient.send(request.withHeader('idempotency-key', key)),
   );
 
   /// Sends waiting actions, but only for a signed-in rider or driver.

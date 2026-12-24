@@ -21,13 +21,12 @@ class QueuedAction {
   });
 
   factory QueuedAction.fromJson(Object? json) {
-    if (json
-        case {
-          'id': final String id,
-          'step': final String step,
-          'jobId': final String jobId,
-          'createdAt': final String createdAt,
-        }) {
+    if (json case {
+      'id': final String id,
+      'step': final String step,
+      'jobId': final String jobId,
+      'createdAt': final String createdAt,
+    }) {
       final map = json as Map;
       return QueuedAction(
         id: id,
@@ -153,7 +152,9 @@ class OfflineQueue extends ChangeNotifier {
       } on ServerException catch (error) {
         final status = error.status;
         // Busy, broken or signed out: keep it and try later.
-        if (status < 400 || status >= 500 || const [401, 408, 429].contains(status)) {
+        if (status < 400 ||
+            status >= 500 ||
+            const [401, 408, 429].contains(status)) {
           return;
         }
         final reason = error.message ?? 'Refused ($status)';

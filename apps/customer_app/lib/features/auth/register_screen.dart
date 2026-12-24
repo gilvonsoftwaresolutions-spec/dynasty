@@ -124,11 +124,7 @@ class _RegisterScreenState extends State<RegisterScreen> with ServerForm {
           autofillHints: const [AutofillHints.newPassword],
           onChanged: () => clearError('password'),
         ),
-        SubmitButton(
-          label: 'Create account',
-          busy: busy,
-          onPressed: _register,
-        ),
+        SubmitButton(label: 'Create account', busy: busy, onPressed: _register),
       ],
     );
   }

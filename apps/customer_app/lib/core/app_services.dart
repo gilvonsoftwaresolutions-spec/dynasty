@@ -31,12 +31,7 @@ class AppServices {
     );
   }
 
-  AppServices._(
-    this.api,
-    this.publicApi,
-    this._publicClient,
-    this.controller,
-  );
+  AppServices._(this.api, this.publicApi, this._publicClient, this.controller);
 
   final ApiClient _publicClient;
 
@@ -52,7 +47,6 @@ class AppServices {
   /// [publicApi] for an address that must not act twice: the server answers a
   /// repeat with the same [key] as it answered the first time.
   DynastyApi idempotentApi(String key) => DynastyApi(
-    (request) =>
-        _publicClient.send(request.withHeader('idempotency-key', key)),
+    (request) => _publicClient.send(request.withHeader('idempotency-key', key)),
   );
 }

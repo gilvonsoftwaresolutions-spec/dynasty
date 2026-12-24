@@ -72,8 +72,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
   Widget build(BuildContext context) {
     return AuthPage(
       title: 'Reset password',
-      notice:
-          'If an account uses this email or phone number, a code is on its way.',
+      notice: 'If an account uses this email or phone number, a code is on its way.',
       error: formError,
       children: [
         AuthField(

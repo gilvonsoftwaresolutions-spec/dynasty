@@ -95,11 +95,14 @@ GoRouter createRouter(AppServices services, Listenable refresh) {
         branches: [
           branch(Routes.home, () => HomeScreen(services: services)),
           branch(Routes.jobs, () => const JobsScreen()),
-          branch(Routes.account, () => AccountScreen(
+          branch(
+            Routes.account,
+            () => AccountScreen(
               api: services.api,
               queue: services.queue,
               onLogOut: controller.signOut,
-            )),
+            ),
+          ),
         ],
       ),
     ],
