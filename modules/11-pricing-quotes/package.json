@@ -1,0 +1,27 @@
+{
+  "name": "@dm/m11-pricing-quotes",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3"
+  },
+  "dependencies": {
+    "@dm/contracts": "workspace:*",
+    "@dm/m05-service-catalogue": "workspace:*",
+    "@dm/m18-promotions-referrals": "workspace:*",
+    "@dm/m21-reporting-audit": "workspace:*",
+    "@dm/platform": "workspace:*"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "index.ts",
+    "config.ts",
+    "http.ts",
+    "pagination.ts",
+    "database.ts",
+    "events.ts",
+    "outbox.ts",
+    "consumer.ts",
+    "queue.ts",
+    "cache.ts",
+    "context.ts",
+    "masking.ts",
+    "logger.ts",
+    "request-log.ts",
+    "alerts.ts",
+    "observability.ts",
+    "monitor.ts",
+    "system-checks.ts",
+    "idempotency.ts",
+    "rate-limit.ts",
+    "validation.ts",
+    "protection.ts",
+    "files.ts",
+    "files.module.ts"
+  ]
+}

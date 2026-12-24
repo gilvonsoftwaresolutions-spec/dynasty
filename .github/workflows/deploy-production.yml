@@ -1,0 +1,66 @@
+# Started by a person (Actions tab, "Run workflow"). Only a tag that deployed to staging is accepted.
+name: Deploy to production
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag that is already on staging, for example v1.2.3
+        required: true
+        type: string
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to production
+    runs-on: ubuntu-latest
+    # Add required reviewers to this GitHub environment so a second person approves.
+    environment:
+      name: production
+      url: https://${{ vars.API_DOMAIN }}/api/v1/health
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+    env:
+      TAG: ${{ inputs.tag }}
+      API_DOMAIN: ${{ vars.API_DOMAIN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+      - name: This exact code must have been deployed to staging
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "Not a release tag"; exit 1; }
+          passed=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow release.yml --branch "$TAG" \
+            --commit "$(git rev-parse HEAD)" --status success --json databaseId --jq length)
+          [[ "$passed" -gt 0 ]] || { echo "$TAG has no successful staging deployment"; exit 1; }
+      - name: Image address and registry sign-in
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Build the production websites
+        run: PUSH=1 bash deploy/build.sh production "$TAG" web
+      - name: SSH key and server identity
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Deploy
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLIC_API_URL: https://${{ vars.API_DOMAIN }}/api/v1
+        run: bash deploy/deploy.sh production "$TAG"

@@ -1,0 +1,14 @@
+# Nothing secret or already built goes into an image.
+.git
+**/node_modules
+**/dist
+**/.next
+**/coverage
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+!**/.env.example
+_previous
+apps/customer_app
+apps/provider_app
+**/.data

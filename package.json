@@ -1,0 +1,46 @@
+{
+  "name": "dynasty-metro",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:libs": "pnpm --filter \"./packages/*\" --filter ./platform --filter \"./modules/*\" build",
+    "lint": "pnpm boundaries && pnpm secrets && pnpm --filter \"./apps/{restaurant_portal,admin_dashboard}\" lint && pnpm typecheck",
+    "typecheck": "pnpm build:libs && pnpm -r typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm build:libs && pnpm -r test && pnpm test:tools",
+    "test:tools": "node --test \"tools/*.test.mjs\" \"db/tests/*.test.mjs\"",
+    "test:db": "node --env-file-if-exists=.env --test db/tests/database.int.mjs",
+    "test:gate1": "node --env-file-if-exists=.env --test tools/gate1.e2e.mjs",
+    "report:untested": "node tools/report-untested.mjs",
+    "test:integration": "pnpm test:db && pnpm build:libs && pnpm --filter @dm/platform --filter @dm/api test:integration",
+    "boundaries": "node tools/check-boundaries.mjs",
+    "secrets": "node tools/check-secrets.mjs",
+    "dev:api": "pnpm build:libs && pnpm --filter @dm/api dev",
+    "dev:worker": "pnpm build:libs && pnpm --filter @dm/worker dev",
+    "dev:restaurant": "pnpm --filter restaurant_portal dev",
+    "dev:admin": "pnpm --filter admin_dashboard dev",
+    "services:up": "docker compose up -d --wait",
+    "services:down": "docker compose down",
+    "db:create": "node --env-file-if-exists=.env db/cli.mjs create",
+    "db:migrate": "node --env-file-if-exists=.env db/cli.mjs migrate",
+    "db:status": "node --env-file-if-exists=.env db/cli.mjs status",
+    "db:rollback": "node --env-file-if-exists=.env db/cli.mjs rollback",
+    "db:check": "node --env-file-if-exists=.env db/cli.mjs check",
+    "db:manifest": "node --env-file-if-exists=.env db/cli.mjs manifest",
+    "db:seed": "node --env-file-if-exists=.env db/cli.mjs seed",
+    "db:reset": "node --env-file-if-exists=.env db/cli.mjs reset",
+    "db:setup": "pnpm services:up && pnpm db:reset"
+  },
+  "dependencies": {
+    "pg": "^8.23.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.0",
+    "typescript": "~6.0.3"
+  }
+}

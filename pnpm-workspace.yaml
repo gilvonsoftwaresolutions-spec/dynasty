@@ -1,0 +1,12 @@
+packages:
+  - apps/api
+  - apps/worker
+  - apps/restaurant_portal
+  - apps/admin_dashboard
+  - modules/*
+  - packages/*
+  - platform
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - sharp
+  - unrs-resolver

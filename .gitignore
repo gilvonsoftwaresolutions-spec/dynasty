@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+next-env.d.ts
+.idea/
+*.iml
+.DS_Store
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins*
+local.properties
+.data/

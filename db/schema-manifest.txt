@@ -1,0 +1,322 @@
+CREATE INDEX activity_log_user ON public.activity_log USING btree (user_id, occurred_at DESC, seq DESC)
+CREATE INDEX audit_log_action ON public.audit_log USING btree (action, occurred_at DESC, seq DESC)
+CREATE INDEX audit_log_actor ON public.audit_log USING btree (actor_id, occurred_at DESC, seq DESC)
+CREATE INDEX audit_log_entity ON public.audit_log USING btree (entity_type, entity_id, occurred_at DESC, seq DESC)
+CREATE INDEX audit_log_newest ON public.audit_log USING btree (occurred_at DESC, seq DESC)
+CREATE INDEX device_tokens_user_id ON public.device_tokens USING btree (user_id)
+CREATE INDEX login_events_user_id ON public.login_events USING btree (user_id, created_at)
+CREATE INDEX outbox_events_unpublished ON public.outbox_events USING btree (seq) WHERE (published_at IS NULL)
+CREATE INDEX refresh_tokens_family_id ON public.refresh_tokens USING btree (family_id)
+CREATE INDEX refresh_tokens_user_id ON public.refresh_tokens USING btree (user_id)
+CREATE INDEX role_permissions_permission_code ON public.role_permissions USING btree (permission_code)
+CREATE INDEX service_requests_customer_id ON public.service_requests USING btree (customer_id, created_at)
+CREATE INDEX service_requests_unpaid ON public.service_requests USING btree (service_type, created_at) WHERE (status = 'pending_payment'::text)
+CREATE INDEX user_roles_granted_by ON public.user_roles USING btree (granted_by)
+CREATE INDEX user_roles_revoked_by ON public.user_roles USING btree (revoked_by)
+CREATE INDEX user_roles_role_code ON public.user_roles USING btree (role_code)
+CREATE INDEX user_roles_user_id ON public.user_roles USING btree (user_id, granted_at)
+CREATE INDEX verification_tokens_recent ON public.verification_tokens USING btree (user_id, purpose, created_at)
+CREATE TRIGGER activity_log_keep_rows BEFORE DELETE OR UPDATE ON public.activity_log FOR EACH ROW EXECUTE FUNCTION audit_log_refuse_change()
+CREATE TRIGGER activity_log_keep_table BEFORE TRUNCATE ON public.activity_log FOR EACH STATEMENT EXECUTE FUNCTION audit_log_refuse_change()
+CREATE TRIGGER audit_log_keep_rows BEFORE DELETE OR UPDATE ON public.audit_log FOR EACH ROW EXECUTE FUNCTION audit_log_refuse_change()
+CREATE TRIGGER audit_log_keep_table BEFORE TRUNCATE ON public.audit_log FOR EACH STATEMENT EXECUTE FUNCTION audit_log_refuse_change()
+CREATE TRIGGER service_request_status_history_keep_rows BEFORE DELETE OR UPDATE ON public.service_request_status_history FOR EACH ROW EXECUTE FUNCTION service_request_status_history_refuse()
+CREATE TRIGGER service_request_status_history_keep_table BEFORE TRUNCATE ON public.service_request_status_history FOR EACH STATEMENT EXECUTE FUNCTION service_request_status_history_refuse()
+CREATE TRIGGER service_requests_record_change AFTER UPDATE ON public.service_requests FOR EACH ROW WHEN ((old.status IS DISTINCT FROM new.status)) EXECUTE FUNCTION service_requests_record_status()
+CREATE TRIGGER service_requests_record_creation AFTER INSERT ON public.service_requests FOR EACH ROW EXECUTE FUNCTION service_requests_record_status()
+CREATE TRIGGER users_grant_account_role AFTER INSERT ON public.users FOR EACH ROW WHEN ((new.account_type = ANY (ARRAY['customer'::text, 'rider'::text, 'driver'::text, 'restaurant'::text]))) EXECUTE FUNCTION users_grant_account_role()
+CREATE UNIQUE INDEX activity_log_pkey ON public.activity_log USING btree (id)
+CREATE UNIQUE INDEX activity_log_source_user_key ON public.activity_log USING btree (source_id, user_id)
+CREATE UNIQUE INDEX audit_log_pkey ON public.audit_log USING btree (id)
+CREATE UNIQUE INDEX audit_log_source_id_key ON public.audit_log USING btree (source_id)
+CREATE UNIQUE INDEX consumed_events_pkey ON public.consumed_events USING btree (consumer, event_id)
+CREATE UNIQUE INDEX device_tokens_pkey ON public.device_tokens USING btree (id)
+CREATE UNIQUE INDEX device_tokens_session_id_key ON public.device_tokens USING btree (session_id)
+CREATE UNIQUE INDEX device_tokens_token_key ON public.device_tokens USING btree (md5(token))
+CREATE UNIQUE INDEX files_owner_id_sha256_key ON public.files USING btree (owner_id, sha256)
+CREATE UNIQUE INDEX files_pkey ON public.files USING btree (id)
+CREATE UNIQUE INDEX idempotency_keys_pkey ON public.idempotency_keys USING btree (scope, key)
+CREATE UNIQUE INDEX login_events_pkey ON public.login_events USING btree (id)
+CREATE UNIQUE INDEX notification_templates_event_name_audience_channel_key ON public.notification_templates USING btree (event_name, audience, channel)
+CREATE UNIQUE INDEX notification_templates_pkey ON public.notification_templates USING btree (id)
+CREATE UNIQUE INDEX outbox_events_pkey ON public.outbox_events USING btree (id)
+CREATE UNIQUE INDEX permissions_method_path_key ON public.permissions USING btree (method, path)
+CREATE UNIQUE INDEX permissions_pkey ON public.permissions USING btree (code)
+CREATE UNIQUE INDEX refresh_tokens_pkey ON public.refresh_tokens USING btree (id)
+CREATE UNIQUE INDEX refresh_tokens_token_hash_key ON public.refresh_tokens USING btree (token_hash)
+CREATE UNIQUE INDEX role_permissions_pkey ON public.role_permissions USING btree (role_code, permission_code)
+CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (code)
+CREATE UNIQUE INDEX service_request_status_history_pkey ON public.service_request_status_history USING btree (request_id, version)
+CREATE UNIQUE INDEX service_requests_pkey ON public.service_requests USING btree (id)
+CREATE UNIQUE INDEX service_requests_quote_id_key ON public.service_requests USING btree (quote_id)
+CREATE UNIQUE INDEX service_settings_pkey ON public.service_settings USING btree (service_type)
+CREATE UNIQUE INDEX service_types_pkey ON public.service_types USING btree (code)
+CREATE UNIQUE INDEX user_mfa_pkey ON public.user_mfa USING btree (user_id)
+CREATE UNIQUE INDEX user_roles_live ON public.user_roles USING btree (user_id, role_code) WHERE (revoked_at IS NULL)
+CREATE UNIQUE INDEX user_roles_pkey ON public.user_roles USING btree (id)
+CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)
+CREATE UNIQUE INDEX users_phone_key ON public.users USING btree (phone)
+CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)
+CREATE UNIQUE INDEX verification_tokens_open ON public.verification_tokens USING btree (user_id, purpose) WHERE (closed_at IS NULL)
+CREATE UNIQUE INDEX verification_tokens_pkey ON public.verification_tokens USING btree (id)
+column activity_log.action text notnull=t default=
+column activity_log.details jsonb notnull=f default=
+column activity_log.entity_id text notnull=t default=
+column activity_log.entity_type text notnull=t default=
+column activity_log.id uuid notnull=t default=gen_random_uuid()
+column activity_log.occurred_at timestamp with time zone notnull=t default=
+column activity_log.recorded_at timestamp with time zone notnull=t default=clock_timestamp()
+column activity_log.seq bigint notnull=t default=
+column activity_log.source_id uuid notnull=f default=
+column activity_log.user_id uuid notnull=t default=
+column audit_log.action text notnull=t default=
+column audit_log.actor_id uuid notnull=f default=
+column audit_log.after jsonb notnull=f default=
+column audit_log.before jsonb notnull=f default=
+column audit_log.correlation_id text notnull=f default=
+column audit_log.entity_id text notnull=t default=
+column audit_log.entity_type text notnull=t default=
+column audit_log.id uuid notnull=t default=gen_random_uuid()
+column audit_log.occurred_at timestamp with time zone notnull=t default=
+column audit_log.recorded_at timestamp with time zone notnull=t default=clock_timestamp()
+column audit_log.seq bigint notnull=t default=
+column audit_log.source_id uuid notnull=f default=
+column consumed_events.consumed_at timestamp with time zone notnull=t default=now()
+column consumed_events.consumer text notnull=t default=
+column consumed_events.event_id uuid notnull=t default=
+column device_tokens.created_at timestamp with time zone notnull=t default=now()
+column device_tokens.id uuid notnull=t default=gen_random_uuid()
+column device_tokens.session_id uuid notnull=t default=
+column device_tokens.token text notnull=t default=
+column device_tokens.updated_at timestamp with time zone notnull=t default=now()
+column device_tokens.user_id uuid notnull=t default=
+column files.content_type text notnull=t default=
+column files.created_at timestamp with time zone notnull=t default=now()
+column files.id uuid notnull=t default=
+column files.owner_id uuid notnull=t default=
+column files.sha256 text notnull=t default=
+column files.size_bytes integer notnull=t default=
+column idempotency_keys.created_at timestamp with time zone notnull=t default=now()
+column idempotency_keys.expires_at timestamp with time zone notnull=t default=
+column idempotency_keys.key text notnull=t default=
+column idempotency_keys.request_hash text notnull=f default=
+column idempotency_keys.response json notnull=f default=
+column idempotency_keys.scope text notnull=t default=
+column login_events.created_at timestamp with time zone notnull=t default=now()
+column login_events.id uuid notnull=t default=gen_random_uuid()
+column login_events.ip_address text notnull=f default=
+column login_events.outcome text notnull=t default=
+column login_events.user_agent text notnull=f default=
+column login_events.user_id uuid notnull=f default=
+column notification_templates.audience text notnull=t default=
+column notification_templates.body text notnull=t default=
+column notification_templates.channel text notnull=t default=
+column notification_templates.created_at timestamp with time zone notnull=t default=now()
+column notification_templates.event_name text notnull=t default=
+column notification_templates.id uuid notnull=t default=gen_random_uuid()
+column notification_templates.subject text notnull=f default=
+column notification_templates.updated_at timestamp with time zone notnull=t default=now()
+column notification_templates.updated_by uuid notnull=f default=
+column notification_templates.version integer notnull=t default=1
+column outbox_events.correlation_id text notnull=f default=
+column outbox_events.created_at timestamp with time zone notnull=t default=now()
+column outbox_events.id uuid notnull=t default=
+column outbox_events.occurred_at timestamp with time zone notnull=t default=
+column outbox_events.payload jsonb notnull=t default=
+column outbox_events.published_at timestamp with time zone notnull=f default=
+column outbox_events.seq bigint notnull=t default=
+column outbox_events.type text notnull=t default=
+column outbox_events.version integer notnull=t default=
+column permissions.any_signed_in boolean notnull=t default=false
+column permissions.code text notnull=t default=
+column permissions.method text notnull=t default=
+column permissions.path text notnull=t default=
+column refresh_tokens.created_at timestamp with time zone notnull=t default=now()
+column refresh_tokens.expires_at timestamp with time zone notnull=t default=
+column refresh_tokens.family_id uuid notnull=t default=
+column refresh_tokens.id uuid notnull=t default=gen_random_uuid()
+column refresh_tokens.revoked_at timestamp with time zone notnull=f default=
+column refresh_tokens.token_hash text notnull=t default=
+column refresh_tokens.user_id uuid notnull=t default=
+column role_permissions.permission_code text notnull=t default=
+column role_permissions.role_code text notnull=t default=
+column roles.code text notnull=t default=
+column roles.is_staff boolean notnull=t default=
+column service_request_status_history.changed_at timestamp with time zone notnull=t default=clock_timestamp()
+column service_request_status_history.changed_by uuid notnull=f default=
+column service_request_status_history.from_status text notnull=f default=
+column service_request_status_history.request_id uuid notnull=t default=
+column service_request_status_history.to_status text notnull=t default=
+column service_request_status_history.version integer notnull=t default=
+column service_requests.amount integer notnull=t default=
+column service_requests.created_at timestamp with time zone notnull=t default=now()
+column service_requests.customer_id uuid notnull=t default=
+column service_requests.id uuid notnull=t default=
+column service_requests.promo_code text notnull=f default=
+column service_requests.quote_id uuid notnull=t default=
+column service_requests.service_type text notnull=t default=
+column service_requests.status text notnull=t default='pending_payment'::text
+column service_requests.updated_at timestamp with time zone notnull=t default=now()
+column service_requests.version integer notnull=t default=1
+column service_settings.is_active boolean notnull=t default=false
+column service_settings.max_offers integer notnull=t default=5
+column service_settings.offer_timeout_seconds integer notnull=t default=30
+column service_settings.payment_window_minutes integer notnull=t default=15
+column service_settings.provider_location_stale_after_seconds integer notnull=t default=120
+column service_settings.service_type text notnull=t default=
+column service_settings.updated_at timestamp with time zone notnull=t default=now()
+column service_types.code text notnull=t default=
+column service_types.name text notnull=t default=
+column user_mfa.confirmed_at timestamp with time zone notnull=f default=
+column user_mfa.created_at timestamp with time zone notnull=t default=now()
+column user_mfa.failed_attempts integer notnull=t default=0
+column user_mfa.last_used_step bigint notnull=f default=
+column user_mfa.locked_until timestamp with time zone notnull=f default=
+column user_mfa.pending_session_id uuid notnull=f default=
+column user_mfa.recovery_code_hashes text[] notnull=t default=
+column user_mfa.secret_encrypted text notnull=t default=
+column user_mfa.updated_at timestamp with time zone notnull=t default=now()
+column user_mfa.user_id uuid notnull=t default=
+column user_mfa.verified_sessions uuid[] notnull=t default='{}'::uuid[]
+column user_roles.granted_at timestamp with time zone notnull=t default=now()
+column user_roles.granted_by uuid notnull=f default=
+column user_roles.id uuid notnull=t default=gen_random_uuid()
+column user_roles.revoked_at timestamp with time zone notnull=f default=
+column user_roles.revoked_by uuid notnull=f default=
+column user_roles.role_code text notnull=t default=
+column user_roles.user_id uuid notnull=t default=
+column users.account_type text notnull=t default=
+column users.created_at timestamp with time zone notnull=t default=now()
+column users.deleted_at timestamp with time zone notnull=f default=
+column users.email text notnull=f default=
+column users.email_verified_at timestamp with time zone notnull=f default=
+column users.id uuid notnull=t default=gen_random_uuid()
+column users.password_hash text notnull=t default=
+column users.phone text notnull=f default=
+column users.phone_verified_at timestamp with time zone notnull=f default=
+column users.status text notnull=t default='active'::text
+column users.updated_at timestamp with time zone notnull=t default=now()
+column verification_tokens.attempts integer notnull=t default=0
+column verification_tokens.closed_at timestamp with time zone notnull=f default=
+column verification_tokens.created_at timestamp with time zone notnull=t default=now()
+column verification_tokens.expires_at timestamp with time zone notnull=t default=
+column verification_tokens.id uuid notnull=t default=gen_random_uuid()
+column verification_tokens.purpose text notnull=t default=
+column verification_tokens.sent_to text notnull=t default=
+column verification_tokens.token_hash text notnull=t default=
+column verification_tokens.user_id uuid notnull=t default=
+constraint activity_log.activity_log_action_valid CHECK (((action ~ '^[a-z][a-z0-9_.]*$'::text) AND (length(action) <= 100)))
+constraint activity_log.activity_log_details_is_object CHECK ((jsonb_typeof(details) = 'object'::text))
+constraint activity_log.activity_log_entity_id_valid CHECK (((length(entity_id) >= 1) AND (length(entity_id) <= 200)))
+constraint activity_log.activity_log_entity_type_valid CHECK (((entity_type ~ '^[a-z][a-z0-9_]*$'::text) AND (length(entity_type) <= 100)))
+constraint activity_log.activity_log_pkey PRIMARY KEY (id)
+constraint activity_log.activity_log_source_user_key UNIQUE (source_id, user_id)
+constraint audit_log.audit_log_action_valid CHECK (((action ~ '^[a-z][a-z0-9_.]*$'::text) AND (length(action) <= 100)))
+constraint audit_log.audit_log_after_is_object CHECK ((jsonb_typeof(after) = 'object'::text))
+constraint audit_log.audit_log_before_is_object CHECK ((jsonb_typeof(before) = 'object'::text))
+constraint audit_log.audit_log_entity_id_valid CHECK (((length(entity_id) >= 1) AND (length(entity_id) <= 200)))
+constraint audit_log.audit_log_entity_type_valid CHECK (((entity_type ~ '^[a-z][a-z0-9_]*$'::text) AND (length(entity_type) <= 100)))
+constraint audit_log.audit_log_pkey PRIMARY KEY (id)
+constraint audit_log.audit_log_source_id_key UNIQUE (source_id)
+constraint consumed_events.consumed_events_pkey PRIMARY KEY (consumer, event_id)
+constraint device_tokens.device_tokens_pkey PRIMARY KEY (id)
+constraint device_tokens.device_tokens_session_id_key UNIQUE (session_id)
+constraint device_tokens.device_tokens_token_check CHECK (((length(token) >= 1) AND (length(token) <= 4096)))
+constraint device_tokens.device_tokens_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id)
+constraint files.files_owner_id_sha256_key UNIQUE (owner_id, sha256)
+constraint files.files_pkey PRIMARY KEY (id)
+constraint files.files_sha256_check CHECK ((length(sha256) = 64))
+constraint files.files_size_bytes_check CHECK ((size_bytes > 0))
+constraint idempotency_keys.idempotency_keys_key_check CHECK (((length(key) >= 1) AND (length(key) <= 200)))
+constraint idempotency_keys.idempotency_keys_pkey PRIMARY KEY (scope, key)
+constraint login_events.login_events_outcome_check CHECK ((outcome = ANY (ARRAY['success'::text, 'unknown_user'::text, 'wrong_password'::text, 'account_suspended'::text, 'account_deactivated'::text, 'account_deleted'::text])))
+constraint login_events.login_events_pkey PRIMARY KEY (id)
+constraint login_events.login_events_user_agent_check CHECK ((length(user_agent) <= 500))
+constraint login_events.login_events_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id)
+constraint notification_templates.notification_templates_body_check CHECK (((length(body) >= 1) AND (length(body) <= 2000)))
+constraint notification_templates.notification_templates_channel_check CHECK ((channel = ANY (ARRAY['push'::text, 'sms'::text, 'email'::text, 'in_app'::text])))
+constraint notification_templates.notification_templates_event_name_audience_channel_key UNIQUE (event_name, audience, channel)
+constraint notification_templates.notification_templates_pkey PRIMARY KEY (id)
+constraint notification_templates.notification_templates_subject_by_channel CHECK (((channel = 'sms'::text) = (subject IS NULL)))
+constraint notification_templates.notification_templates_subject_check CHECK (((length(subject) >= 1) AND (length(subject) <= 200)))
+constraint notification_templates.notification_templates_version_check CHECK ((version > 0))
+constraint outbox_events.outbox_events_payload_check CHECK ((jsonb_typeof(payload) = 'object'::text))
+constraint outbox_events.outbox_events_pkey PRIMARY KEY (id)
+constraint outbox_events.outbox_events_version_check CHECK ((version > 0))
+constraint permissions.permissions_method_check CHECK ((method = ANY (ARRAY['GET'::text, 'POST'::text, 'PUT'::text, 'PATCH'::text, 'DELETE'::text])))
+constraint permissions.permissions_method_path_key UNIQUE (method, path)
+constraint permissions.permissions_pkey PRIMARY KEY (code)
+constraint refresh_tokens.refresh_tokens_pkey PRIMARY KEY (id)
+constraint refresh_tokens.refresh_tokens_token_hash_key UNIQUE (token_hash)
+constraint refresh_tokens.refresh_tokens_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id)
+constraint role_permissions.role_permissions_permission_code_fkey FOREIGN KEY (permission_code) REFERENCES permissions(code)
+constraint role_permissions.role_permissions_pkey PRIMARY KEY (role_code, permission_code)
+constraint role_permissions.role_permissions_role_code_fkey FOREIGN KEY (role_code) REFERENCES roles(code)
+constraint roles.roles_pkey PRIMARY KEY (code)
+constraint service_request_status_history.service_request_status_history_is_a_change CHECK ((from_status IS DISTINCT FROM to_status))
+constraint service_request_status_history.service_request_status_history_pkey PRIMARY KEY (request_id, version)
+constraint service_request_status_history.service_request_status_history_request_id_fkey FOREIGN KEY (request_id) REFERENCES service_requests(id)
+constraint service_requests.service_requests_amount_check CHECK ((amount >= 0))
+constraint service_requests.service_requests_pkey PRIMARY KEY (id)
+constraint service_requests.service_requests_quote_id_key UNIQUE (quote_id)
+constraint service_requests.service_requests_service_type_check CHECK ((service_type = ANY (ARRAY['parcel'::text, 'food'::text, 'ride'::text])))
+constraint service_requests.service_requests_status_check CHECK ((status = ANY (ARRAY['pending_payment'::text, 'confirmed'::text, 'assigned'::text, 'in_progress'::text, 'completed'::text, 'cancelled'::text, 'expired'::text, 'failed'::text])))
+constraint service_settings.service_settings_max_offers_check CHECK ((max_offers > 0))
+constraint service_settings.service_settings_offer_timeout_seconds_check CHECK ((offer_timeout_seconds > 0))
+constraint service_settings.service_settings_payment_window_minutes_check CHECK ((payment_window_minutes > 0))
+constraint service_settings.service_settings_pkey PRIMARY KEY (service_type)
+constraint service_settings.service_settings_provider_location_stale_after_seconds_check CHECK ((provider_location_stale_after_seconds > 0))
+constraint service_settings.service_settings_service_type_fkey FOREIGN KEY (service_type) REFERENCES service_types(code)
+constraint service_types.service_types_code_check CHECK ((code = ANY (ARRAY['parcel'::text, 'food'::text, 'ride'::text])))
+constraint service_types.service_types_pkey PRIMARY KEY (code)
+constraint user_mfa.user_mfa_failed_attempts_check CHECK ((failed_attempts >= 0))
+constraint user_mfa.user_mfa_pkey PRIMARY KEY (user_id)
+constraint user_mfa.user_mfa_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id)
+constraint user_roles.user_roles_granted_by_fkey FOREIGN KEY (granted_by) REFERENCES users(id)
+constraint user_roles.user_roles_pkey PRIMARY KEY (id)
+constraint user_roles.user_roles_revoked_by_fkey FOREIGN KEY (revoked_by) REFERENCES users(id)
+constraint user_roles.user_roles_revoker_with_time CHECK (((revoked_by IS NULL) OR (revoked_at IS NOT NULL)))
+constraint user_roles.user_roles_role_code_fkey FOREIGN KEY (role_code) REFERENCES roles(code)
+constraint user_roles.user_roles_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id)
+constraint users.users_account_type_check CHECK ((account_type = ANY (ARRAY['customer'::text, 'rider'::text, 'driver'::text, 'restaurant'::text, 'admin'::text, 'ops'::text, 'finance'::text, 'support'::text])))
+constraint users.users_email_check CHECK (((email = lower(email)) AND (length(email) <= 254)))
+constraint users.users_email_key UNIQUE (email)
+constraint users.users_email_or_phone CHECK (((email IS NOT NULL) OR (phone IS NOT NULL)))
+constraint users.users_phone_check CHECK ((phone ~ '^\+[1-9][0-9]{7,14}$'::text))
+constraint users.users_phone_key UNIQUE (phone)
+constraint users.users_pkey PRIMARY KEY (id)
+constraint users.users_status_check CHECK ((status = ANY (ARRAY['active'::text, 'suspended'::text, 'deactivated'::text, 'deleted'::text])))
+constraint verification_tokens.verification_tokens_attempts_check CHECK ((attempts >= 0))
+constraint verification_tokens.verification_tokens_pkey PRIMARY KEY (id)
+constraint verification_tokens.verification_tokens_purpose_check CHECK ((purpose = ANY (ARRAY['email_verify'::text, 'phone_verify'::text, 'password_reset'::text])))
+constraint verification_tokens.verification_tokens_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id)
+extension postgis
+function public.audit_log_refuse_change() 130087c247baffbabb90ca62eb9fbfcd
+function public.service_request_status_history_refuse() 47e832b7a08a6ebbbf89416c750f9a4d
+function public.service_requests_record_status() be67a2203b7e7eecffeb63994a584ddf
+function public.users_grant_account_role() f71d4c90f2f8941f3df160456851d228
+relation S public.activity_log_seq_seq 
+relation S public.audit_log_seq_seq 
+relation S public.outbox_events_seq_seq 
+relation r public.activity_log 
+relation r public.audit_log 
+relation r public.consumed_events 
+relation r public.device_tokens 
+relation r public.files 
+relation r public.idempotency_keys 
+relation r public.login_events 
+relation r public.notification_templates 
+relation r public.outbox_events 
+relation r public.permissions 
+relation r public.refresh_tokens 
+relation r public.role_permissions 
+relation r public.roles 
+relation r public.service_request_status_history 
+relation r public.service_requests 
+relation r public.service_settings 
+relation r public.service_types 
+relation r public.user_mfa 
+relation r public.user_roles 
+relation r public.users 
+relation r public.verification_tokens 
+schema public

@@ -1,0 +1,29 @@
+{
+  "name": "@dm/m17-earnings-ledger",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3"
+  },
+  "dependencies": {
+    "@dm/contracts": "workspace:*",
+    "@dm/m03-provider-management": "workspace:*",
+    "@dm/m04-restaurant-management": "workspace:*",
+    "@dm/m06-service-requests": "workspace:*",
+    "@dm/m12-payments-daraja": "workspace:*",
+    "@dm/m21-reporting-audit": "workspace:*",
+    "@dm/platform": "workspace:*"
+  }
+}

@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+**/dist
+**/.next
+**/next-env.d.ts
+apps/customer_app
+apps/provider_app
+_previous
+**/AGENTS.md
+*.md

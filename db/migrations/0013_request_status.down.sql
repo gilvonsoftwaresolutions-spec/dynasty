@@ -1,0 +1,2 @@
+DROP INDEX service_requests_unpaid;
+ALTER TABLE service_requests DROP CONSTRAINT service_requests_status_check;

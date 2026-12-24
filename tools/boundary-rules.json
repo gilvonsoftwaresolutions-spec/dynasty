@@ -1,0 +1,108 @@
+{
+  "@dm/m01-identity-access": ["@dm/m21-reporting-audit", "@dm/platform"],
+  "@dm/m02-customer-management": [
+    "@dm/m01-identity-access",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m03-provider-management": [
+    "@dm/m01-identity-access",
+    "@dm/m05-service-catalogue",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m04-restaurant-management": [
+    "@dm/m01-identity-access",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m05-service-catalogue": ["@dm/m21-reporting-audit", "@dm/platform"],
+  "@dm/m06-service-requests": [
+    "@dm/m05-service-catalogue",
+    "@dm/m11-pricing-quotes",
+    "@dm/m18-promotions-referrals",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m07-parcel-service": [
+    "@dm/m02-customer-management",
+    "@dm/m06-service-requests",
+    "@dm/m10-dispatch",
+    "@dm/m11-pricing-quotes",
+    "@dm/m13-cancellation-refunds",
+    "@dm/m14-tracking-maps",
+    "@dm/platform"
+  ],
+  "@dm/m08-food-service": [
+    "@dm/m02-customer-management",
+    "@dm/m04-restaurant-management",
+    "@dm/m06-service-requests",
+    "@dm/m07-parcel-service",
+    "@dm/m10-dispatch",
+    "@dm/m11-pricing-quotes",
+    "@dm/m13-cancellation-refunds",
+    "@dm/m14-tracking-maps",
+    "@dm/platform"
+  ],
+  "@dm/m09-ride-service": [
+    "@dm/m03-provider-management",
+    "@dm/m06-service-requests",
+    "@dm/m10-dispatch",
+    "@dm/m11-pricing-quotes",
+    "@dm/m14-tracking-maps",
+    "@dm/platform"
+  ],
+  "@dm/m10-dispatch": [
+    "@dm/m03-provider-management",
+    "@dm/m06-service-requests",
+    "@dm/m14-tracking-maps",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m11-pricing-quotes": [
+    "@dm/m05-service-catalogue",
+    "@dm/m18-promotions-referrals",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m12-payments-daraja": [
+    "@dm/m06-service-requests",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m13-cancellation-refunds": [
+    "@dm/m01-identity-access",
+    "@dm/m06-service-requests",
+    "@dm/m10-dispatch",
+    "@dm/m12-payments-daraja",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m14-tracking-maps": ["@dm/m06-service-requests", "@dm/platform"],
+  "@dm/m15-sos-safety": [
+    "@dm/m01-identity-access",
+    "@dm/m06-service-requests",
+    "@dm/m14-tracking-maps",
+    "@dm/m16-notifications",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m16-notifications": ["@dm/m01-identity-access", "@dm/platform"],
+  "@dm/m17-earnings-ledger": [
+    "@dm/m03-provider-management",
+    "@dm/m04-restaurant-management",
+    "@dm/m06-service-requests",
+    "@dm/m12-payments-daraja",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m18-promotions-referrals": ["@dm/m21-reporting-audit", "@dm/platform"],
+  "@dm/m19-ratings-reviews": [
+    "@dm/m06-service-requests",
+    "@dm/m21-reporting-audit",
+    "@dm/platform"
+  ],
+  "@dm/m20-admin-operations": ["@dm/m21-reporting-audit"],
+  "@dm/m21-reporting-audit": ["@dm/platform"],
+  "@dm/platform": []
+}

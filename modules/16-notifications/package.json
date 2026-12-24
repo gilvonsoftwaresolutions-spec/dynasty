@@ -1,0 +1,39 @@
+{
+  "name": "@dm/m16-notifications",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@nestjs/core": "^12.0.1",
+    "@nestjs/platform-express": "^12.0.1",
+    "@nestjs/testing": "^12.0.1",
+    "@types/node": "^24.0.0",
+    "@types/smtp-server": "3.5.13",
+    "@types/supertest": "^7.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "smtp-server": "3.21.9",
+    "supertest": "^7.0.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.0"
+  },
+  "dependencies": {
+    "@dm/contracts": "workspace:*",
+    "@dm/m01-identity-access": "workspace:*",
+    "@dm/platform": "workspace:*",
+    "@nestjs/common": "^12.0.1",
+    "nodemailer": "10.6.4"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["index.ts", "domain", "application", "infrastructure", "presentation"]
+}
