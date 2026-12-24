@@ -196,7 +196,8 @@ describe('Gate 1: foundation', () => {
     });
   });
 
-  it('enforces ledger balance and append-only rules (task 175 tables)', async () => {
+  // Moved to Gate 2 (task 439): remove .skip there, after task 175 builds the ledger.
+  it.skip('enforces ledger balance and append-only rules (task 175 tables)', async () => {
     const ledger = await rows(
       `SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename LIKE '%ledger%'`,
     );
