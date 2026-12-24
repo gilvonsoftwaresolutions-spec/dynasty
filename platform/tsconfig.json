@@ -4,5 +4,5 @@
     "rootDir": ".",
     "outDir": "dist"
   },
-  "include": ["index.ts", "config.ts"]
+  "include": ["*.ts"]
 }

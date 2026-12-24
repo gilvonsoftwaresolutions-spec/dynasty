@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_call:
 permissions:
   contents: read
 
@@ -37,6 +38,11 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Deployment scripts and server stack
+        run: |
+          shellcheck -x deploy/*.sh
+          IMAGE_PREFIX=ci TAG=v0.0.0 docker compose --env-file deploy/env/staging.env.example \
+            --file deploy/compose.yml config --quiet --no-interpolate
       - name: Formatting
         run: pnpm format:check
       - name: Build
@@ -45,10 +51,16 @@ jobs:
         run: pnpm lint
       - name: Unit tests
         run: pnpm test
+      - name: Report what has no tests yet
+        run: pnpm report:untested
+      - name: Migrate up and down on an empty database
+        run: pnpm db:check
       - name: Migration check (clean database, then run again)
         run: pnpm db:reset && pnpm db:migrate
       - name: Integration tests and API contract check
         run: pnpm test:integration
+      - name: Gate 1 with the API and worker running
+        run: pnpm db:reset && pnpm test:gate1
 
   flutter:
     name: Flutter (${{ matrix.app }})
@@ -71,10 +83,19 @@ jobs:
       - run: flutter analyze
       - run: flutter test
 
+  backup-restore:
+    name: Backup and restore rehearsal
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y rclone
+      - run: bash deploy/rehearse-restore.sh
+
   all-checks:
     name: All checks passed
     if: always()
-    needs: [javascript, flutter]
+    needs: [javascript, flutter, backup-restore]
     runs-on: ubuntu-latest
     steps:
-      - run: test "${{ needs.javascript.result }}" = success && test "${{ needs.flutter.result }}" = success
+      - run: test "${{ needs.javascript.result }}" = success && test "${{ needs.flutter.result }}" = success && test "${{ needs.backup-restore.result }}" = success

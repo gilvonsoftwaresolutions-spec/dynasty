@@ -1,0 +1,11 @@
+{$API_DOMAIN} {
+	reverse_proxy api:4000
+}
+
+{$RESTAURANT_DOMAIN} {
+	reverse_proxy restaurant:3000
+}
+
+{$ADMIN_DOMAIN} {
+	reverse_proxy admin:3000
+}

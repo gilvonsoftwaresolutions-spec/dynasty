@@ -18,6 +18,10 @@ services:
       retries: 30
   redis:
     image: redis:7.4-alpine
+    # Queued events must survive a restart and must never be thrown out to free memory.
+    command: redis-server --appendonly yes --appendfsync always --maxmemory-policy noeviction
+    volumes:
+      - redisdata:/data
     ports:
       - '127.0.0.1:6379:6379'
     healthcheck:
@@ -27,3 +31,4 @@ services:
       retries: 30
 volumes:
   pgdata:
+  redisdata:

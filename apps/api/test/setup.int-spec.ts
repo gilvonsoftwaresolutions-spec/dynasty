@@ -20,13 +20,25 @@ describe('setup', () => {
     await app.close();
   });
 
-  it('serves the health check named in the API contract', async () => {
+  it('serves every GET address the API contract marks as built', async () => {
     const contract = JSON.parse(
       readFileSync(new URL('../../../packages/contracts/openapi.json', import.meta.url), 'utf8'),
-    ) as { paths: Record<string, unknown> };
+    ) as {
+      paths: Record<string, { get?: { 'x-implemented'?: boolean; 'x-roles'?: string[] } }>;
+    };
 
-    for (const path of Object.keys(contract.paths)) {
-      await request(app.getHttpServer()).get(path).expect(200);
+    // The contract lists every planned address. Only those with "x-implemented": true exist yet.
+    const built = Object.entries(contract.paths).filter(
+      ([, item]) => item.get?.['x-implemented'] === true,
+    );
+    expect(built.map(([path]) => path)).toContain('/api/v1/health');
+    for (const [path, item] of built) {
+      // Without signing in: public addresses answer, all others refuse.
+      const open = item.get!['x-roles']?.includes('public');
+      const url = path.replace(/\{\w+\}/g, '00000000-0000-4000-8000-000000000000');
+      await request(app.getHttpServer())
+        .get(url)
+        .expect(open ? 200 : 401);
     }
   });
 

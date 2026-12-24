@@ -1,0 +1,55 @@
+# A tag such as v1.2.3 runs all checks, builds the images and deploys them to staging.
+name: Release to staging
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+
+# One staging deployment at a time; a running one is never cancelled half way.
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Build and deploy to staging
+    needs: checks
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://${{ vars.API_DOMAIN }}/api/v1/health
+    permissions:
+      contents: read
+      packages: write
+    env:
+      TAG: ${{ github.ref_name }}
+      API_DOMAIN: ${{ vars.API_DOMAIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image address and registry sign-in
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Build and upload the images
+        run: PUSH=1 bash deploy/build.sh staging "$TAG"
+      - name: SSH key and server identity
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Deploy
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLIC_API_URL: https://${{ vars.API_DOMAIN }}/api/v1
+        run: bash deploy/deploy.sh staging "$TAG"

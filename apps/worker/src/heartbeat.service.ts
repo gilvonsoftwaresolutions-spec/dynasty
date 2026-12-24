@@ -7,7 +7,7 @@ export class HeartbeatService implements OnModuleInit, OnApplicationShutdown {
   private timer?: NodeJS.Timeout;
 
   onModuleInit(): void {
-    this.logger.log('Worker started (no jobs yet)');
+    this.logger.log('Worker started');
     this.timer = setInterval(() => this.logger.debug('alive'), 60_000);
   }
 

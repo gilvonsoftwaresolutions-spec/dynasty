@@ -1,0 +1,162 @@
+# The staging and production stack. One server runs one environment.
+# Values come from /opt/dynasty-metro/.env on that server, plus IMAGE_PREFIX and TAG from remote.sh.
+# Local development uses docker-compose.yml in the project root instead.
+name: dynasty-metro-${APP_ENV:?}
+
+x-backend: &backend
+  image: ${IMAGE_PREFIX:?}/backend:${TAG:?}
+  init: true
+  environment:
+    APP_ENV: ${APP_ENV:?}
+    DATABASE_URL: postgres://dynasty:${POSTGRES_PASSWORD:?}@postgres:5432/dynasty_metro
+    REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+    CORS_ORIGINS: https://${RESTAURANT_DOMAIN:?},https://${ADMIN_DOMAIN:?}
+    ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+    RATE_LIMIT_DEFAULT: ${RATE_LIMIT_DEFAULT:-}
+    RATE_LIMIT_ROUTES: ${RATE_LIMIT_ROUTES:-}
+    FILES_DIR: /var/lib/dynasty/files
+    FILE_URL_SECRET: ${FILE_URL_SECRET:?}
+    AUTH_TOKEN_SECRET: ${AUTH_TOKEN_SECRET:?}
+    MFA_SECRET_KEY: ${MFA_SECRET_KEY:?}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    EMAIL_FROM: ${EMAIL_FROM:-}
+    SMS_USERNAME: ${SMS_USERNAME:-}
+    SMS_API_KEY: ${SMS_API_KEY:-}
+    SMS_SENDER_ID: ${SMS_SENDER_ID:-}
+  # Uploaded files. Anything stored here is backed up (backup.sh); file storage must use this folder.
+  volumes:
+    - filedata:/var/lib/dynasty/files
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: '5' }
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.5
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: dynasty
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: dynasty_metro
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U dynasty -d dynasty_metro']
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    logging: *logging
+    # Queued events must survive a restart and must never be thrown out to free memory.
+    command:
+      [
+        'sh',
+        '-c',
+        'exec redis-server --appendonly yes --appendfsync always --maxmemory-policy noeviction --requirepass "$$REDISCLI_AUTH" --dir /data',
+      ]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?}
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli ping | grep -q PONG']
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  # Run by remote.sh before the new version starts. Never seeds or resets.
+  migrate:
+    <<: *backend
+    command: ['node', 'db/cli.mjs', 'migrate']
+    profiles: [tools]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Used only by backup.sh and restore.sh to read and write the uploaded files.
+  files:
+    image: postgis/postgis:16-3.5
+    profiles: [tools]
+    network_mode: none
+    volumes:
+      - filedata:/files
+
+  api:
+    <<: *backend
+    command: ['node', 'apps/api/dist/main.js']
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:4000/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  worker:
+    <<: *backend
+    command: ['node', 'apps/worker/dist/main.js']
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      APP_ENV: ${APP_ENV:?}
+      DATABASE_URL: postgres://dynasty:${POSTGRES_PASSWORD:?}@postgres:5432/dynasty_metro
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+      CORS_ORIGINS: https://${RESTAURANT_DOMAIN:?},https://${ADMIN_DOMAIN:?}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      API_HEALTH_URL: http://api:4000/api/v1/health
+      # The worker checks the same settings as the API when it starts.
+      FILES_DIR: /var/lib/dynasty/files
+      FILE_URL_SECRET: ${FILE_URL_SECRET:?}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  restaurant:
+    image: ${IMAGE_PREFIX:?}/restaurant:${TAG:?}-${APP_ENV:?}
+    init: true
+    restart: unless-stopped
+    logging: *logging
+
+  admin:
+    image: ${IMAGE_PREFIX:?}/admin:${TAG:?}-${APP_ENV:?}
+    init: true
+    restart: unless-stopped
+    logging: *logging
+
+  # The only service reachable from outside. It gets and renews the HTTPS certificates.
+  proxy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    logging: *logging
+    ports: ['80:80', '443:443']
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?}
+      RESTAURANT_DOMAIN: ${RESTAURANT_DOMAIN:?}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:?}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  redisdata:
+  caddydata:
+  filedata:

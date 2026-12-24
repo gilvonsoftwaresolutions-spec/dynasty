@@ -4,5 +4,13 @@
     "rootDir": ".",
     "outDir": "dist"
   },
-  "include": ["index.ts", "domain", "application", "infrastructure", "presentation"]
+  "include": [
+    "index.ts",
+    "domain",
+    "application",
+    "infrastructure",
+    "presentation",
+    "tests",
+    "vitest.config.ts"
+  ]
 }

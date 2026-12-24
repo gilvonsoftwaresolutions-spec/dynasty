@@ -2,12 +2,3312 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Dynasty Metro API",
-    "version": "0.0.0"
+    "version": "0.1.0",
+    "description": "Skeleton built from the API addresses in the build guide. Paths, methods and roles come from the guide. Request and response shapes are not defined yet: each module adds its own as it builds the endpoint."
   },
+  "servers": [
+    {
+      "url": "http://localhost:4000",
+      "description": "Local development"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "m01-identity-access",
+      "description": "Endpoints of module 01 (identity access)"
+    },
+    {
+      "name": "m02-customer-management",
+      "description": "Endpoints of module 02 (customer management)"
+    },
+    {
+      "name": "m03-provider-management",
+      "description": "Endpoints of module 03 (provider management)"
+    },
+    {
+      "name": "m04-restaurant-management",
+      "description": "Endpoints of module 04 (restaurant management)"
+    },
+    {
+      "name": "m05-service-catalogue",
+      "description": "Endpoints of module 05 (service catalogue)"
+    },
+    {
+      "name": "m07-parcel-service",
+      "description": "Endpoints of module 07 (parcel service)"
+    },
+    {
+      "name": "m08-food-service",
+      "description": "Endpoints of module 08 (food service)"
+    },
+    {
+      "name": "m09-ride-service",
+      "description": "Endpoints of module 09 (ride service)"
+    },
+    {
+      "name": "m10-dispatch",
+      "description": "Endpoints of module 10 (dispatch)"
+    },
+    {
+      "name": "m11-pricing-quotes",
+      "description": "Endpoints of module 11 (pricing quotes)"
+    },
+    {
+      "name": "m12-payments-daraja",
+      "description": "Endpoints of module 12 (payments daraja)"
+    },
+    {
+      "name": "m13-cancellation-refunds",
+      "description": "Endpoints of module 13 (cancellation refunds)"
+    },
+    {
+      "name": "m14-tracking-maps",
+      "description": "Endpoints of module 14 (tracking maps)"
+    },
+    {
+      "name": "m15-sos-safety",
+      "description": "Endpoints of module 15 (sos safety)"
+    },
+    {
+      "name": "m16-notifications",
+      "description": "Endpoints of module 16 (notifications)"
+    },
+    {
+      "name": "m17-earnings-ledger",
+      "description": "Endpoints of module 17 (earnings ledger)"
+    },
+    {
+      "name": "m18-promotions-referrals",
+      "description": "Endpoints of module 18 (promotions referrals)"
+    },
+    {
+      "name": "m19-ratings-reviews",
+      "description": "Endpoints of module 19 (ratings reviews)"
+    },
+    {
+      "name": "m20-admin-operations",
+      "description": "Endpoints of module 20 (admin operations)"
+    },
+    {
+      "name": "m21-reporting-audit",
+      "description": "Endpoints of module 21 (reporting audit)"
+    },
+    {
+      "name": "platform",
+      "description": "Health and platform endpoints"
+    },
+    {
+      "name": "unassigned",
+      "description": "Endpoints from tasks where the guide names no module"
+    }
+  ],
   "paths": {
+    "/api/v1/admin/assignments": {
+      "get": {
+        "operationId": "getAdminAssignments",
+        "summary": "Task 96",
+        "tags": ["m10-dispatch"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [96]
+      }
+    },
+    "/api/v1/admin/audit": {
+      "get": {
+        "operationId": "getAdminAudit",
+        "summary": "Task 215",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [215],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/admin/cancellation-policies": {
+      "get": {
+        "operationId": "getAdminCancellationPolicies",
+        "summary": "Task 121",
+        "tags": ["m13-cancellation-refunds"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "finance"],
+        "x-guide-tasks": [121]
+      },
+      "put": {
+        "operationId": "putAdminCancellationPolicies",
+        "summary": "Task 121",
+        "tags": ["m13-cancellation-refunds"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "finance"],
+        "x-guide-tasks": [121]
+      }
+    },
+    "/api/v1/admin/commission-rules": {
+      "get": {
+        "operationId": "getAdminCommissionRules",
+        "summary": "Task 164",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance", "admin"],
+        "x-guide-tasks": [164]
+      },
+      "put": {
+        "operationId": "putAdminCommissionRules",
+        "summary": "Task 164",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance", "admin"],
+        "x-guide-tasks": [164]
+      }
+    },
+    "/api/v1/admin/customers": {
+      "get": {
+        "operationId": "getAdminCustomers",
+        "summary": "Task 10",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops", "support"],
+        "x-guide-tasks": [10]
+      }
+    },
+    "/api/v1/admin/customers/{id}": {
+      "get": {
+        "operationId": "getAdminCustomersById",
+        "summary": "Task 10",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops", "support"],
+        "x-guide-tasks": [10]
+      }
+    },
+    "/api/v1/admin/dashboard": {
+      "get": {
+        "operationId": "getAdminDashboard",
+        "summary": "Task 192",
+        "tags": ["m20-admin-operations"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops", "finance"],
+        "x-guide-tasks": [192]
+      }
+    },
+    "/api/v1/admin/dispatch": {
+      "get": {
+        "operationId": "getAdminDispatch",
+        "summary": "Task 97",
+        "tags": ["m10-dispatch"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["ops"],
+        "x-guide-tasks": [97]
+      }
+    },
+    "/api/v1/admin/dispatch/{id}/assign": {
+      "post": {
+        "operationId": "postAdminDispatchByIdAssign",
+        "summary": "Task 95",
+        "tags": ["m10-dispatch"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [95]
+      }
+    },
+    "/api/v1/admin/dispatch/{id}/reassign": {
+      "post": {
+        "operationId": "postAdminDispatchByIdReassign",
+        "summary": "Task 95",
+        "tags": ["m10-dispatch"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [95]
+      }
+    },
+    "/api/v1/admin/earnings": {
+      "get": {
+        "operationId": "getAdminEarnings",
+        "summary": "Task 165",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [165]
+      }
+    },
+    "/api/v1/admin/exports": {
+      "post": {
+        "operationId": "postAdminExports",
+        "summary": "Task 214",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles-missing": true,
+        "x-guide-tasks": [214]
+      }
+    },
+    "/api/v1/admin/exports/{id}": {
+      "get": {
+        "operationId": "getAdminExportsById",
+        "summary": "Task 214",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "finance"],
+        "x-guide-tasks": [214]
+      }
+    },
+    "/api/v1/admin/food/orders": {
+      "get": {
+        "operationId": "getAdminFoodOrders",
+        "summary": "Task 381",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [381]
+      }
+    },
+    "/api/v1/admin/food/orders/{id}/issue": {
+      "post": {
+        "operationId": "postAdminFoodOrdersByIdIssue",
+        "summary": "Task 381",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [381]
+      }
+    },
+    "/api/v1/admin/history/financial": {
+      "get": {
+        "operationId": "getAdminHistoryFinancial",
+        "summary": "Task 216",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [216]
+      }
+    },
+    "/api/v1/admin/history/sos": {
+      "get": {
+        "operationId": "getAdminHistorySos",
+        "summary": "Task 216",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [216]
+      }
+    },
+    "/api/v1/admin/ledger": {
+      "get": {
+        "operationId": "getAdminLedger",
+        "summary": "Task 175",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [175]
+      }
+    },
+    "/api/v1/admin/notification-templates": {
+      "get": {
+        "operationId": "getAdminNotificationTemplates",
+        "summary": "Task 156",
+        "tags": ["m16-notifications"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [156],
+        "x-implemented": true
+      },
+      "put": {
+        "operationId": "putAdminNotificationTemplates",
+        "summary": "Task 156",
+        "tags": ["m16-notifications"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [156],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/admin/notifications": {
+      "get": {
+        "operationId": "getAdminNotifications",
+        "summary": "Task 163",
+        "tags": ["m16-notifications"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [163]
+      }
+    },
+    "/api/v1/admin/notifications/{id}/resend": {
+      "post": {
+        "operationId": "postAdminNotificationsByIdResend",
+        "summary": "Task 163",
+        "tags": ["m16-notifications"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin"],
+        "x-guide-tasks": [163]
+      }
+    },
+    "/api/v1/admin/parcel/categories": {
+      "put": {
+        "operationId": "putAdminParcelCategories",
+        "summary": "Task 340",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [340]
+      }
+    },
+    "/api/v1/admin/parcels": {
+      "get": {
+        "operationId": "getAdminParcels",
+        "summary": "Task 61",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [61]
+      }
+    },
+    "/api/v1/admin/parcels/{id}/issue": {
+      "post": {
+        "operationId": "postAdminParcelsByIdIssue",
+        "summary": "Task 61",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [61]
+      }
+    },
+    "/api/v1/admin/payments": {
+      "get": {
+        "operationId": "getAdminPayments",
+        "summary": "Task 119",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [119]
+      }
+    },
+    "/api/v1/admin/payments/daraja-log": {
+      "get": {
+        "operationId": "getAdminPaymentsDarajaLog",
+        "summary": "Task 119",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [119]
+      }
+    },
+    "/api/v1/admin/payments/exceptions": {
+      "get": {
+        "operationId": "getAdminPaymentsExceptions",
+        "summary": "Task 118",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [118]
+      }
+    },
+    "/api/v1/admin/payments/exceptions/{id}/resolve": {
+      "post": {
+        "operationId": "postAdminPaymentsExceptionsByIdResolve",
+        "summary": "Task 118",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [118]
+      }
+    },
+    "/api/v1/admin/payments/manual": {
+      "get": {
+        "operationId": "getAdminPaymentsManual",
+        "summary": "Task 114",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [114]
+      }
+    },
+    "/api/v1/admin/payments/manual/{id}/decision": {
+      "post": {
+        "operationId": "postAdminPaymentsManualByIdDecision",
+        "summary": "Task 114",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [114]
+      }
+    },
+    "/api/v1/admin/payout-accounts/{id}/verify": {
+      "post": {
+        "operationId": "postAdminPayoutAccountsByIdVerify",
+        "summary": "Task 167",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [167]
+      }
+    },
+    "/api/v1/admin/payouts": {
+      "get": {
+        "operationId": "getAdminPayouts",
+        "summary": "Task 174",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [174]
+      }
+    },
+    "/api/v1/admin/payouts/{id}/cancel": {
+      "post": {
+        "operationId": "postAdminPayoutsByIdCancel",
+        "summary": "Task 172",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [172]
+      }
+    },
+    "/api/v1/admin/payouts/{id}/manual": {
+      "post": {
+        "operationId": "postAdminPayoutsByIdManual",
+        "summary": "Task 173",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [173]
+      }
+    },
+    "/api/v1/admin/payouts/{id}/retry": {
+      "post": {
+        "operationId": "postAdminPayoutsByIdRetry",
+        "summary": "Task 172",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [172]
+      }
+    },
+    "/api/v1/admin/pricing/food": {
+      "put": {
+        "operationId": "putAdminPricingFood",
+        "summary": "Task 101",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [101]
+      }
+    },
+    "/api/v1/admin/pricing/history": {
+      "get": {
+        "operationId": "getAdminPricingHistory",
+        "summary": "Task 107",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [107]
+      }
+    },
+    "/api/v1/admin/pricing/parcel": {
+      "put": {
+        "operationId": "putAdminPricingParcel",
+        "summary": "Task 100",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [100]
+      }
+    },
+    "/api/v1/admin/pricing/parcel-modifiers": {
+      "put": {
+        "operationId": "putAdminPricingParcelModifiers",
+        "summary": "Task 99",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [99]
+      }
+    },
+    "/api/v1/admin/pricing/ride": {
+      "put": {
+        "operationId": "putAdminPricingRide",
+        "summary": "Task 102",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [102]
+      }
+    },
+    "/api/v1/admin/promos": {
+      "get": {
+        "operationId": "getAdminPromos",
+        "summary": "Task 178",
+        "tags": ["m18-promotions-referrals"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [178],
+        "x-guide-notes": ["CRUD in the guide: list"]
+      },
+      "post": {
+        "operationId": "postAdminPromos",
+        "summary": "Task 178",
+        "tags": ["m18-promotions-referrals"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [178],
+        "x-guide-notes": ["CRUD in the guide: create"]
+      }
+    },
+    "/api/v1/admin/promos/{id}": {
+      "delete": {
+        "operationId": "deleteAdminPromosById",
+        "summary": "Task 178",
+        "tags": ["m18-promotions-referrals"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin"],
+        "x-guide-tasks": [178],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "get": {
+        "operationId": "getAdminPromosById",
+        "summary": "Task 178",
+        "tags": ["m18-promotions-referrals"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin"],
+        "x-guide-tasks": [178],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "patch": {
+        "operationId": "patchAdminPromosById",
+        "summary": "Task 178",
+        "tags": ["m18-promotions-referrals"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin"],
+        "x-guide-tasks": [178],
+        "x-guide-notes": ["CRUD in the guide"]
+      }
+    },
+    "/api/v1/admin/promotions/usage": {
+      "get": {
+        "operationId": "getAdminPromotionsUsage",
+        "summary": "Task 185",
+        "tags": ["m18-promotions-referrals"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [185]
+      }
+    },
+    "/api/v1/admin/providers": {
+      "get": {
+        "operationId": "getAdminProviders",
+        "summary": "Task 16",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [16]
+      }
+    },
+    "/api/v1/admin/providers/{id}": {
+      "get": {
+        "operationId": "getAdminProvidersById",
+        "summary": "Task 16",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [16]
+      }
+    },
+    "/api/v1/admin/providers/{id}/approve": {
+      "post": {
+        "operationId": "postAdminProvidersByIdApprove",
+        "summary": "Task 20",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [20]
+      }
+    },
+    "/api/v1/admin/providers/{id}/capabilities": {
+      "put": {
+        "operationId": "putAdminProvidersByIdCapabilities",
+        "summary": "Task 23",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [23]
+      }
+    },
+    "/api/v1/admin/providers/{id}/documents": {
+      "get": {
+        "operationId": "getAdminProvidersByIdDocuments",
+        "summary": "Task 18",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [18]
+      }
+    },
+    "/api/v1/admin/providers/{id}/reactivate": {
+      "post": {
+        "operationId": "postAdminProvidersByIdReactivate",
+        "summary": "Task 21",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [21]
+      }
+    },
+    "/api/v1/admin/providers/{id}/reject": {
+      "post": {
+        "operationId": "postAdminProvidersByIdReject",
+        "summary": "Task 20",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [20]
+      }
+    },
+    "/api/v1/admin/providers/{id}/suspend": {
+      "post": {
+        "operationId": "postAdminProvidersByIdSuspend",
+        "summary": "Task 21",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [21]
+      }
+    },
+    "/api/v1/admin/ratings/{id}/hide": {
+      "post": {
+        "operationId": "postAdminRatingsByIdHide",
+        "summary": "Task 191",
+        "tags": ["m19-ratings-reviews"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "support"],
+        "x-guide-tasks": [191]
+      }
+    },
+    "/api/v1/admin/ratings/{id}/unhide": {
+      "post": {
+        "operationId": "postAdminRatingsByIdUnhide",
+        "summary": "Task 191",
+        "tags": ["m19-ratings-reviews"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "support"],
+        "x-guide-tasks": [191]
+      }
+    },
+    "/api/v1/admin/reconciliation": {
+      "get": {
+        "operationId": "getAdminReconciliation",
+        "summary": "Task 176",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [176],
+        "x-guide-notes": ["list"]
+      },
+      "post": {
+        "operationId": "postAdminReconciliation",
+        "summary": "Task 176",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [176]
+      }
+    },
+    "/api/v1/admin/reconciliation/{id}": {
+      "get": {
+        "operationId": "getAdminReconciliationById",
+        "summary": "Task 176",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [176]
+      }
+    },
+    "/api/v1/admin/referrals/rules": {
+      "put": {
+        "operationId": "putAdminReferralsRules",
+        "summary": "Task 183",
+        "tags": ["m18-promotions-referrals"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [183]
+      }
+    },
+    "/api/v1/admin/refunds": {
+      "get": {
+        "operationId": "getAdminRefunds",
+        "summary": "Task 127, 128",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance", "support"],
+        "x-guide-tasks": [127, 128]
+      },
+      "post": {
+        "operationId": "postAdminRefunds",
+        "summary": "Task 125",
+        "tags": ["m13-cancellation-refunds"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance", "support"],
+        "x-guide-tasks": [125]
+      }
+    },
+    "/api/v1/admin/refunds/{id}/approve": {
+      "post": {
+        "operationId": "postAdminRefundsByIdApprove",
+        "summary": "Task 128",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [128]
+      }
+    },
+    "/api/v1/admin/refunds/{id}/execute": {
+      "post": {
+        "operationId": "postAdminRefundsByIdExecute",
+        "summary": "Task 129",
+        "tags": ["m13-cancellation-refunds"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [129]
+      }
+    },
+    "/api/v1/admin/refunds/{id}/reject": {
+      "post": {
+        "operationId": "postAdminRefundsByIdReject",
+        "summary": "Task 128",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["finance"],
+        "x-guide-tasks": [128]
+      }
+    },
+    "/api/v1/admin/reports/delivery-times": {
+      "get": {
+        "operationId": "getAdminReportsDeliveryTimes",
+        "summary": "Task 211",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [211]
+      }
+    },
+    "/api/v1/admin/reports/orders": {
+      "get": {
+        "operationId": "getAdminReportsOrders",
+        "summary": "Task 208",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [208]
+      }
+    },
+    "/api/v1/admin/reports/payments": {
+      "get": {
+        "operationId": "getAdminReportsPayments",
+        "summary": "Task 212",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [212]
+      }
+    },
+    "/api/v1/admin/reports/performance": {
+      "get": {
+        "operationId": "getAdminReportsPerformance",
+        "summary": "Task 210",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [210]
+      }
+    },
+    "/api/v1/admin/reports/refunds": {
+      "get": {
+        "operationId": "getAdminReportsRefunds",
+        "summary": "Task 213",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance"],
+        "x-guide-tasks": [213]
+      }
+    },
+    "/api/v1/admin/reports/revenue": {
+      "get": {
+        "operationId": "getAdminReportsRevenue",
+        "summary": "Task 209",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["finance", "admin"],
+        "x-guide-tasks": [209]
+      }
+    },
+    "/api/v1/admin/requests/{id}/resolve": {
+      "post": {
+        "operationId": "postAdminRequestsByIdResolve",
+        "summary": "Task 43",
+        "tags": ["unassigned"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["outcome"],
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "enum": ["cancelled", "failed"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ request }. Repeating it changes nothing. 409 INVALID_STATE if the request is over, CONFLICT if it changed at the same moment."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [43]
+      }
+    },
+    "/api/v1/admin/restaurants": {
+      "get": {
+        "operationId": "getAdminRestaurants",
+        "summary": "Task 25",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [25]
+      }
+    },
+    "/api/v1/admin/restaurants/{id}/approve": {
+      "post": {
+        "operationId": "postAdminRestaurantsByIdApprove",
+        "summary": "Task 25",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [25]
+      }
+    },
+    "/api/v1/admin/restaurants/{id}/reactivate": {
+      "post": {
+        "operationId": "postAdminRestaurantsByIdReactivate",
+        "summary": "Task 25",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [25]
+      }
+    },
+    "/api/v1/admin/restaurants/{id}/reject": {
+      "post": {
+        "operationId": "postAdminRestaurantsByIdReject",
+        "summary": "Task 25",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [25]
+      }
+    },
+    "/api/v1/admin/restaurants/{id}/suspend": {
+      "post": {
+        "operationId": "postAdminRestaurantsByIdSuspend",
+        "summary": "Task 25",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [25]
+      }
+    },
+    "/api/v1/admin/restaurants/{id}/visibility": {
+      "put": {
+        "operationId": "putAdminRestaurantsByIdVisibility",
+        "summary": "Task 32",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin"],
+        "x-guide-tasks": [32]
+      }
+    },
+    "/api/v1/admin/rides": {
+      "get": {
+        "operationId": "getAdminRides",
+        "summary": "Task 87",
+        "tags": ["m09-ride-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [87]
+      }
+    },
+    "/api/v1/admin/roles": {
+      "get": {
+        "operationId": "getAdminRoles",
+        "summary": "Task 6",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [6],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/admin/service-areas": {
+      "get": {
+        "operationId": "getAdminServiceAreas",
+        "summary": "Task 98",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [98],
+        "x-guide-notes": ["CRUD in the guide: list"]
+      },
+      "post": {
+        "operationId": "postAdminServiceAreas",
+        "summary": "Task 98",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [98],
+        "x-guide-notes": ["CRUD in the guide: create"]
+      }
+    },
+    "/api/v1/admin/service-areas/{id}": {
+      "delete": {
+        "operationId": "deleteAdminServiceAreasById",
+        "summary": "Task 98",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin"],
+        "x-guide-tasks": [98],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "get": {
+        "operationId": "getAdminServiceAreasById",
+        "summary": "Task 98",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin"],
+        "x-guide-tasks": [98],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "patch": {
+        "operationId": "patchAdminServiceAreasById",
+        "summary": "Task 98",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin"],
+        "x-guide-tasks": [98],
+        "x-guide-notes": ["CRUD in the guide"]
+      }
+    },
+    "/api/v1/admin/services": {
+      "get": {
+        "operationId": "getAdminServices",
+        "summary": "Task 34",
+        "tags": ["m05-service-catalogue"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [34],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/admin/services/history": {
+      "get": {
+        "operationId": "getAdminServicesHistory",
+        "summary": "Task 38",
+        "tags": ["m05-service-catalogue"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [38]
+      }
+    },
+    "/api/v1/admin/services/{type}": {
+      "put": {
+        "operationId": "putAdminServicesByType",
+        "summary": "Task 35",
+        "tags": ["m05-service-catalogue"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin"],
+        "x-guide-tasks": [35]
+      }
+    },
+    "/api/v1/admin/sos": {
+      "get": {
+        "operationId": "getAdminSos",
+        "summary": "Task 152",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["ops"],
+        "x-guide-tasks": [152]
+      }
+    },
+    "/api/v1/admin/sos/export": {
+      "get": {
+        "operationId": "getAdminSosExport",
+        "summary": "Task 153",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [153]
+      }
+    },
+    "/api/v1/admin/sos/{id}": {
+      "get": {
+        "operationId": "getAdminSosById",
+        "summary": "Task 152",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [152]
+      },
+      "patch": {
+        "operationId": "patchAdminSosById",
+        "summary": "Task 147",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [147]
+      }
+    },
+    "/api/v1/admin/sos/{id}/acknowledge": {
+      "post": {
+        "operationId": "postAdminSosByIdAcknowledge",
+        "summary": "Task 148",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [148]
+      }
+    },
+    "/api/v1/admin/sos/{id}/deliveries": {
+      "get": {
+        "operationId": "getAdminSosByIdDeliveries",
+        "summary": "Task 150",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [150]
+      }
+    },
+    "/api/v1/admin/sos/{id}/escalate": {
+      "post": {
+        "operationId": "postAdminSosByIdEscalate",
+        "summary": "Task 148",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["ops"],
+        "x-guide-tasks": [148]
+      }
+    },
+    "/api/v1/admin/staff": {
+      "get": {
+        "operationId": "getAdminStaff",
+        "summary": "Task 6",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [6],
+        "x-implemented": true
+      },
+      "patch": {
+        "operationId": "patchAdminStaff",
+        "summary": "Task 6",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [6],
+        "x-implemented": true
+      },
+      "post": {
+        "operationId": "postAdminStaff",
+        "description": "Creates once. Send an Idempotency-Key header: a new one per thing, the same one when retrying. The same key with different content is CONFLICT.",
+        "x-idempotency-key": true,
+        "summary": "Task 6",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin"],
+        "x-guide-tasks": [6],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/admin/tracking/live": {
+      "get": {
+        "operationId": "getAdminTrackingLive",
+        "summary": "Task 141",
+        "tags": ["m14-tracking-maps"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [141]
+      }
+    },
+    "/api/v1/admin/tracking/{requestId}/replay": {
+      "get": {
+        "operationId": "getAdminTrackingByRequestIdReplay",
+        "summary": "Task 141",
+        "tags": ["m14-tracking-maps"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [141]
+      }
+    },
+    "/api/v1/admin/users/{id}/reactivate": {
+      "post": {
+        "operationId": "postAdminUsersByIdReactivate",
+        "summary": "Task 7",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [7],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/admin/users/{id}/suspend": {
+      "post": {
+        "operationId": "postAdminUsersByIdSuspend",
+        "summary": "Task 7",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [7],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/admin/vehicles/{id}/decision": {
+      "post": {
+        "operationId": "postAdminVehiclesByIdDecision",
+        "summary": "Task 19",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["admin", "ops"],
+        "x-guide-tasks": [19]
+      }
+    },
+    "/api/v1/auth/email/verify": {
+      "post": {
+        "operationId": "postAuthEmailVerify",
+        "summary": "Task 2",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["email", "code"],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{8}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Email confirmed: { verified: true }. A wrong, expired or used code is VALIDATION_FAILED."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [2]
+      }
+    },
+    "/api/v1/auth/email/verify-request": {
+      "post": {
+        "operationId": "postAuthEmailVerifyRequest",
+        "summary": "Task 2",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["email"],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Always { message }, whether or not an email was sent."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [2]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "postAuthLogin",
+        "summary": "Task 1",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["password"],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "07.., 01.., 254.. or +<country code><number>"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ user: { id, accountType, email, phone }, accessToken, refreshToken }. Give an email or a phone, not both."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [1]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "postAuthLogout",
+        "summary": "Task 5",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "refreshToken": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ loggedOut: true }. Ends the session of the access token. The body may be left out."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [5]
+      }
+    },
+    "/api/v1/auth/mfa/enrol": {
+      "post": {
+        "operationId": "postAuthMfaEnrol",
+        "summary": "Task 8",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "{ secret, otpauthUrl, recoveryCodes }. Takes no body. The same session gets the same answer until it verifies. CONFLICT once set up."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-guide-tasks": [8],
+        "x-implemented": true,
+        "x-roles": ["staff"]
+      }
+    },
+    "/api/v1/auth/mfa/verify": {
+      "post": {
+        "operationId": "postAuthMfaVerify",
+        "summary": "Task 8",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "{ verified: true, recoveryCodesLeft }. This session has given the second factor."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["staff"],
+        "x-guide-tasks": [8],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["code"],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "description": "6 digits from the authenticator app, or a recovery code"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/password/change": {
+      "post": {
+        "operationId": "postAuthPasswordChange",
+        "summary": "Task 4",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["currentPassword", "newPassword"],
+                "properties": {
+                  "currentPassword": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ changed: true }. Every other session is revoked. The new password must differ; a wrong current password is VALIDATION_FAILED."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [4]
+      }
+    },
+    "/api/v1/auth/password/forgot": {
+      "post": {
+        "operationId": "postAuthPasswordForgot",
+        "summary": "Task 4",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "07.., 01.., 254.. or +<country code><number>"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Always { message }, whether or not an account exists. Give an email or a phone, not both."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [4]
+      }
+    },
+    "/api/v1/auth/password/reset": {
+      "post": {
+        "operationId": "postAuthPasswordReset",
+        "summary": "Task 4",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["code", "password"],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "07.., 01.., 254.. or +<country code><number>"
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{8}$"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ reset: true }. Every session is revoked. Give the email or phone the code was sent to, not both. A wrong, expired or used code is VALIDATION_FAILED."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [4]
+      }
+    },
+    "/api/v1/auth/phone/otp": {
+      "post": {
+        "operationId": "postAuthPhoneOtp",
+        "summary": "Task 3",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["phone"],
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "description": "07.., 01.., 254.. or +<country code><number>"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Always { message }, whether or not an SMS was sent."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [3]
+      }
+    },
+    "/api/v1/auth/phone/verify": {
+      "post": {
+        "operationId": "postAuthPhoneVerify",
+        "summary": "Task 3",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["phone", "code"],
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "description": "07.., 01.., 254.. or +<country code><number>"
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[0-9]{8}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Phone confirmed: { verified: true }. A wrong, expired or used code is VALIDATION_FAILED."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [3]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "postAuthRefresh",
+        "summary": "Task 5",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["refreshToken"],
+                "properties": {
+                  "refreshToken": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New { accessToken, refreshToken }. The refresh token sent stops working; sending it again ends the whole session."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [5]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "postAuthRegister",
+        "description": "Creates once. Send an Idempotency-Key header: a new one per thing, the same one when retrying. The same key with different content is CONFLICT.",
+        "x-idempotency-key": true,
+        "summary": "Task 1",
+        "tags": ["m01-identity-access"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["accountType", "password"],
+                "properties": {
+                  "accountType": {
+                    "enum": ["customer", "rider", "driver", "restaurant"]
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "07.., 01.., 254.. or +<country code><number>"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Account created: { user: { id, accountType, email, phone } }. Give an email, a phone or both."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [1]
+      }
+    },
+    "/api/v1/callbacks/pay/c2b/confirmation": {
+      "post": {
+        "operationId": "postCallbacksPayC2bConfirmation",
+        "summary": "Task 113",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-external-callers": ["Safaricom"],
+        "security": [],
+        "x-guide-tasks": [113]
+      }
+    },
+    "/api/v1/callbacks/pay/c2b/validation": {
+      "post": {
+        "operationId": "postCallbacksPayC2bValidation",
+        "summary": "Task 113",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles-missing": true,
+        "x-guide-tasks": [113]
+      }
+    },
+    "/api/v1/callbacks/pay/result/{kind}": {
+      "post": {
+        "operationId": "postCallbacksPayResultByKind",
+        "summary": "Task 111",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles-missing": true,
+        "x-guide-tasks": [111]
+      }
+    },
+    "/api/v1/callbacks/pay/stk": {
+      "post": {
+        "operationId": "postCallbacksPayStk",
+        "summary": "Task 111",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles-missing": true,
+        "x-guide-tasks": [111]
+      }
+    },
+    "/api/v1/callbacks/pay/timeout/{kind}": {
+      "post": {
+        "operationId": "postCallbacksPayTimeoutByKind",
+        "summary": "Task 111",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-external-callers": ["Safaricom"],
+        "security": [],
+        "x-guide-tasks": [111]
+      }
+    },
+    "/api/v1/callbacks/sms/sos": {
+      "post": {
+        "operationId": "postCallbacksSmsSos",
+        "summary": "Task 154",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-external-callers": ["SMS provider"],
+        "security": [],
+        "x-guide-tasks": [154]
+      }
+    },
+    "/api/v1/files": {
+      "post": {
+        "operationId": "postFiles",
+        "description": "Creates once. Send an Idempotency-Key header: a new one per thing, the same one when retrying. The same key with different content is CONFLICT.",
+        "x-idempotency-key": true,
+        "summary": "Task 219",
+        "tags": ["unassigned"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "JPEG, PNG or PDF, up to 10 MB"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stored, or the same file sent earlier: { file: { id, contentType, size, createdAt } }."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [219]
+      }
+    },
+    "/api/v1/files/{id}/url": {
+      "get": {
+        "operationId": "getFilesByIdUrl",
+        "summary": "Task 219",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["any"],
+        "x-guide-tasks": [219],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/food/cart": {
+      "delete": {
+        "operationId": "deleteFoodCart",
+        "summary": "Task 67",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [67]
+      },
+      "get": {
+        "operationId": "getFoodCart",
+        "summary": "Task 67",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [67]
+      },
+      "put": {
+        "operationId": "putFoodCart",
+        "summary": "Task 67",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [67]
+      }
+    },
+    "/api/v1/food/cart/delivery": {
+      "put": {
+        "operationId": "putFoodCartDelivery",
+        "summary": "Task 68",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [68]
+      }
+    },
+    "/api/v1/food/orders": {
+      "get": {
+        "operationId": "getFoodOrders",
+        "summary": "Task 75",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [75]
+      },
+      "post": {
+        "operationId": "postFoodOrders",
+        "summary": "Task 70",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [70]
+      }
+    },
+    "/api/v1/food/quotes": {
+      "post": {
+        "operationId": "postFoodQuotes",
+        "summary": "Task 69",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [69]
+      }
+    },
+    "/api/v1/food/restaurants": {
+      "get": {
+        "operationId": "getFoodRestaurants",
+        "summary": "Task 62, 63",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [62, 63]
+      }
+    },
+    "/api/v1/food/restaurants/{id}": {
+      "get": {
+        "operationId": "getFoodRestaurantsById",
+        "summary": "Task 64",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer"],
+        "x-guide-tasks": [64]
+      }
+    },
+    "/api/v1/food/restaurants/{id}/menu": {
+      "get": {
+        "operationId": "getFoodRestaurantsByIdMenu",
+        "summary": "Task 65",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer"],
+        "x-guide-tasks": [65]
+      }
+    },
     "/api/v1/health": {
       "get": {
+        "operationId": "getHealth",
         "summary": "Health check",
+        "tags": ["platform"],
+        "security": [],
+        "x-roles": ["public"],
+        "x-implemented": true,
         "responses": {
           "200": {
             "description": "The API is running",
@@ -23,6 +3323,2587 @@
                   }
                 }
               }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "getMe",
+        "summary": "Task 6",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [6],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/me/activity": {
+      "get": {
+        "operationId": "getMeActivity",
+        "summary": "Task 13",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [13]
+      }
+    },
+    "/api/v1/me/addresses": {
+      "delete": {
+        "operationId": "deleteMeAddresses",
+        "summary": "Task 12",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [12]
+      },
+      "get": {
+        "operationId": "getMeAddresses",
+        "summary": "Task 12",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [12]
+      },
+      "patch": {
+        "operationId": "patchMeAddresses",
+        "summary": "Task 12",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [12]
+      },
+      "post": {
+        "operationId": "postMeAddresses",
+        "summary": "Task 12",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [12]
+      }
+    },
+    "/api/v1/me/deactivate": {
+      "post": {
+        "operationId": "postMeDeactivate",
+        "summary": "Task 7",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [7],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/me/deletion-request": {
+      "post": {
+        "operationId": "postMeDeletionRequest",
+        "summary": "Task 15",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer", "rider", "driver"],
+        "x-guide-tasks": [15]
+      }
+    },
+    "/api/v1/me/devices": {
+      "put": {
+        "operationId": "putMeDevices",
+        "summary": "Task 9",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [9],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/me/emergency-contacts": {
+      "get": {
+        "operationId": "getMeEmergencyContacts",
+        "summary": "Task 143",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer", "rider", "driver"],
+        "x-guide-tasks": [143],
+        "x-guide-notes": ["CRUD in the guide: list"]
+      },
+      "post": {
+        "operationId": "postMeEmergencyContacts",
+        "summary": "Task 143",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer", "rider", "driver"],
+        "x-guide-tasks": [143],
+        "x-guide-notes": ["CRUD in the guide: create"]
+      }
+    },
+    "/api/v1/me/emergency-contacts/{id}": {
+      "delete": {
+        "operationId": "deleteMeEmergencyContactsById",
+        "summary": "Task 143",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer", "rider", "driver"],
+        "x-guide-tasks": [143],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "get": {
+        "operationId": "getMeEmergencyContactsById",
+        "summary": "Task 143",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer", "rider", "driver"],
+        "x-guide-tasks": [143],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "patch": {
+        "operationId": "patchMeEmergencyContactsById",
+        "summary": "Task 143",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer", "rider", "driver"],
+        "x-guide-tasks": [143],
+        "x-guide-notes": ["CRUD in the guide"]
+      }
+    },
+    "/api/v1/me/emergency-contacts/{id}/verify": {
+      "post": {
+        "operationId": "postMeEmergencyContactsByIdVerify",
+        "summary": "Task 143",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles-missing": true,
+        "x-guide-tasks": [143]
+      }
+    },
+    "/api/v1/me/notification-preferences": {
+      "get": {
+        "operationId": "getMeNotificationPreferences",
+        "summary": "Task 161",
+        "tags": ["m16-notifications"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [161]
+      },
+      "put": {
+        "operationId": "putMeNotificationPreferences",
+        "summary": "Task 161",
+        "tags": ["m16-notifications"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [161]
+      }
+    },
+    "/api/v1/me/payout-account": {
+      "get": {
+        "operationId": "getMePayoutAccount",
+        "summary": "Task 167",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver", "restaurant"],
+        "x-guide-tasks": [167]
+      },
+      "put": {
+        "operationId": "putMePayoutAccount",
+        "summary": "Task 167",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver", "restaurant"],
+        "x-guide-tasks": [167]
+      }
+    },
+    "/api/v1/me/payouts": {
+      "get": {
+        "operationId": "getMePayouts",
+        "summary": "Task 174",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver", "restaurant"],
+        "x-guide-tasks": [174]
+      }
+    },
+    "/api/v1/me/preferences": {
+      "get": {
+        "operationId": "getMePreferences",
+        "summary": "Task 14",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [14]
+      },
+      "put": {
+        "operationId": "putMePreferences",
+        "summary": "Task 14",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [14]
+      }
+    },
+    "/api/v1/me/profile": {
+      "get": {
+        "operationId": "getMeProfile",
+        "summary": "Task 10",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [10]
+      },
+      "patch": {
+        "operationId": "patchMeProfile",
+        "summary": "Task 10, 11",
+        "tags": ["m02-customer-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [10, 11]
+      }
+    },
+    "/api/v1/me/referral-code": {
+      "get": {
+        "operationId": "getMeReferralCode",
+        "summary": "Task 181",
+        "tags": ["m18-promotions-referrals"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer", "rider", "driver"],
+        "x-guide-tasks": [181]
+      }
+    },
+    "/api/v1/me/sessions": {
+      "delete": {
+        "operationId": "deleteMeSessions",
+        "summary": "Task 9",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [9],
+        "x-implemented": true
+      },
+      "get": {
+        "operationId": "getMeSessions",
+        "summary": "Task 9",
+        "tags": ["m01-identity-access"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [9],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "getNotifications",
+        "summary": "Task 160",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["any"],
+        "x-guide-tasks": [160]
+      }
+    },
+    "/api/v1/notifications/{id}/read": {
+      "post": {
+        "operationId": "postNotificationsByIdRead",
+        "summary": "Task 160",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["any"],
+        "x-guide-tasks": [160]
+      }
+    },
+    "/api/v1/parcel/categories": {
+      "get": {
+        "operationId": "getParcelCategories",
+        "summary": "Task 52",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [52]
+      }
+    },
+    "/api/v1/parcel/drafts": {
+      "delete": {
+        "operationId": "deleteParcelDrafts",
+        "summary": "Task 48",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [48]
+      },
+      "get": {
+        "operationId": "getParcelDrafts",
+        "summary": "Task 48",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [48]
+      },
+      "put": {
+        "operationId": "putParcelDrafts",
+        "summary": "Task 48",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [48]
+      }
+    },
+    "/api/v1/parcel/quotes": {
+      "post": {
+        "operationId": "postParcelQuotes",
+        "summary": "Task 54",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [54]
+      }
+    },
+    "/api/v1/parcel/requests": {
+      "get": {
+        "operationId": "getParcelRequests",
+        "summary": "Task 59",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [59]
+      },
+      "post": {
+        "operationId": "postParcelRequests",
+        "summary": "Task 55",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [55]
+      }
+    },
+    "/api/v1/payments/{requestId}": {
+      "get": {
+        "operationId": "getPaymentsByRequestId",
+        "summary": "Task 108",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer", "finance"],
+        "x-guide-tasks": [108]
+      }
+    },
+    "/api/v1/payments/{requestId}/manual": {
+      "post": {
+        "operationId": "postPaymentsByRequestIdManual",
+        "summary": "Task 114",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer"],
+        "x-guide-tasks": [114]
+      }
+    },
+    "/api/v1/payments/{requestId}/receipt": {
+      "get": {
+        "operationId": "getPaymentsByRequestIdReceipt",
+        "summary": "Task 116",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer", "finance"],
+        "x-guide-tasks": [116]
+      }
+    },
+    "/api/v1/payments/{requestId}/stk": {
+      "post": {
+        "operationId": "postPaymentsByRequestIdStk",
+        "summary": "Task 110, 115",
+        "tags": ["m12-payments-daraja"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer"],
+        "x-guide-tasks": [110, 115]
+      }
+    },
+    "/api/v1/provider/jobs": {
+      "get": {
+        "operationId": "getProviderJobs",
+        "summary": "Task 60",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [60],
+        "x-guide-notes": ["Parcel read handler here; Modules 08 and 09 supply theirs"]
+      }
+    },
+    "/api/v1/provider/jobs/{id}": {
+      "get": {
+        "operationId": "getProviderJobsById",
+        "summary": "Task 60",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [60],
+        "x-guide-notes": ["Parcel read handler here; Modules 08 and 09 supply theirs"]
+      }
+    },
+    "/api/v1/provider/jobs/{id}/arrive": {
+      "post": {
+        "operationId": "postProviderJobsByIdArrive",
+        "summary": "Task 57, 73, 82",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [57, 73, 82]
+      }
+    },
+    "/api/v1/provider/jobs/{id}/complete": {
+      "post": {
+        "operationId": "postProviderJobsByIdComplete",
+        "summary": "Task 84",
+        "tags": ["m09-ride-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["driver"],
+        "x-guide-tasks": [84],
+        "x-guide-notes": ["Ride only; Parcel and Food complete on verified proof"]
+      }
+    },
+    "/api/v1/provider/jobs/{id}/pickup": {
+      "post": {
+        "operationId": "postProviderJobsByIdPickup",
+        "summary": "Task 57, 73, 83",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [57, 73, 83]
+      }
+    },
+    "/api/v1/provider/jobs/{id}/proof": {
+      "post": {
+        "operationId": "postProviderJobsByIdProof",
+        "summary": "Task 58, 74",
+        "tags": ["m07-parcel-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["rider"],
+        "x-guide-tasks": [58, 74]
+      }
+    },
+    "/api/v1/provider/jobs/{id}/release": {
+      "post": {
+        "operationId": "postProviderJobsByIdRelease",
+        "summary": "Task 124",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [124]
+      }
+    },
+    "/api/v1/provider/jobs/{id}/start": {
+      "post": {
+        "operationId": "postProviderJobsByIdStart",
+        "summary": "Task 84",
+        "tags": ["m09-ride-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["driver"],
+        "x-guide-tasks": [84],
+        "x-guide-notes": ["Ride only; Parcel and Food complete on verified proof"]
+      }
+    },
+    "/api/v1/provider/location": {
+      "post": {
+        "operationId": "postProviderLocation",
+        "summary": "Task 133, 140",
+        "tags": ["m14-tracking-maps"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [133, 140],
+        "x-guide-notes": ["single or batch", "batch"]
+      }
+    },
+    "/api/v1/provider/offers": {
+      "get": {
+        "operationId": "getProviderOffers",
+        "summary": "Task 92",
+        "tags": ["m10-dispatch"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [92]
+      }
+    },
+    "/api/v1/provider/offers/{id}/accept": {
+      "post": {
+        "operationId": "postProviderOffersByIdAccept",
+        "summary": "Task 93",
+        "tags": ["m10-dispatch"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [93]
+      }
+    },
+    "/api/v1/provider/offers/{id}/decline": {
+      "post": {
+        "operationId": "postProviderOffersByIdDecline",
+        "summary": "Task 93",
+        "tags": ["m10-dispatch"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [93]
+      }
+    },
+    "/api/v1/providers/driver": {
+      "post": {
+        "operationId": "postProvidersDriver",
+        "summary": "Task 17",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["driver"],
+        "x-guide-tasks": [17]
+      }
+    },
+    "/api/v1/providers/me": {
+      "get": {
+        "operationId": "getProvidersMe",
+        "summary": "Task 16, 17",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [16, 17]
+      },
+      "patch": {
+        "operationId": "patchProvidersMe",
+        "summary": "Task 16, 17",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [16, 17]
+      }
+    },
+    "/api/v1/providers/me/availability": {
+      "put": {
+        "operationId": "putProvidersMeAvailability",
+        "summary": "Task 22",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [22]
+      }
+    },
+    "/api/v1/providers/me/capabilities": {
+      "get": {
+        "operationId": "getProvidersMeCapabilities",
+        "summary": "Task 23",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [23]
+      }
+    },
+    "/api/v1/providers/me/documents": {
+      "get": {
+        "operationId": "getProvidersMeDocuments",
+        "summary": "Task 18",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [18]
+      },
+      "post": {
+        "operationId": "postProvidersMeDocuments",
+        "summary": "Task 18",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [18]
+      }
+    },
+    "/api/v1/providers/me/earnings": {
+      "get": {
+        "operationId": "getProvidersMeEarnings",
+        "summary": "Task 165",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [165]
+      }
+    },
+    "/api/v1/providers/me/services": {
+      "get": {
+        "operationId": "getProvidersMeServices",
+        "summary": "Task 39",
+        "tags": ["m05-service-catalogue"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [39]
+      }
+    },
+    "/api/v1/providers/me/summary": {
+      "get": {
+        "operationId": "getProvidersMeSummary",
+        "summary": "Task 24",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [24]
+      }
+    },
+    "/api/v1/providers/me/vehicles": {
+      "get": {
+        "operationId": "getProvidersMeVehicles",
+        "summary": "Task 19",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [19]
+      },
+      "patch": {
+        "operationId": "patchProvidersMeVehicles",
+        "summary": "Task 19",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [19]
+      },
+      "post": {
+        "operationId": "postProvidersMeVehicles",
+        "summary": "Task 19",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider", "driver"],
+        "x-guide-tasks": [19]
+      }
+    },
+    "/api/v1/providers/rider": {
+      "post": {
+        "operationId": "postProvidersRider",
+        "summary": "Task 16",
+        "tags": ["m03-provider-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["rider"],
+        "x-guide-tasks": [16]
+      }
+    },
+    "/api/v1/quotes/{id}": {
+      "get": {
+        "operationId": "getQuotesById",
+        "summary": "Task 106",
+        "tags": ["m11-pricing-quotes"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer"],
+        "x-guide-tasks": [106]
+      }
+    },
+    "/api/v1/ratings": {
+      "get": {
+        "operationId": "getRatings",
+        "summary": "Task 190",
+        "tags": ["m19-ratings-reviews"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant", "provider", "admin"],
+        "x-guide-tasks": [190]
+      }
+    },
+    "/api/v1/ratings/aggregate": {
+      "get": {
+        "operationId": "getRatingsAggregate",
+        "summary": "Task 188",
+        "tags": ["m19-ratings-reviews"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles-missing": true,
+        "x-guide-tasks": [188]
+      }
+    },
+    "/api/v1/requests": {
+      "get": {
+        "operationId": "getRequests",
+        "summary": "Task 45",
+        "description": "The requests the caller may see, newest first: a customer their own, a rider or driver those they serve, a restaurant its own, an admin all. Query: page (default 1) and pageSize (default 20, at most 100).",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "{ data: [{ id, customerId, serviceType, status, quoteId, amount, createdAt }], page: { page, pageSize, total } }"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer", "provider", "restaurant", "admin"],
+        "x-guide-tasks": [45],
+        "x-implemented": true
+      },
+      "post": {
+        "operationId": "postRequests",
+        "description": "Creates once. Send an Idempotency-Key header: a new one per thing, the same one when retrying. The same key with different content is CONFLICT.",
+        "x-idempotency-key": true,
+        "summary": "Task 41",
+        "tags": ["unassigned"],
+        "x-implemented": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["quoteId"],
+                "properties": {
+                  "quoteId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Request created, or the one this quote already has: { request: { id, customerId, serviceType, status, quoteId, amount, createdAt } }."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [41],
+        "x-guide-notes": ["internal create used by 055, 070, 079"]
+      }
+    },
+    "/api/v1/requests/{id}": {
+      "get": {
+        "operationId": "getRequestsById",
+        "summary": "Task 45",
+        "description": "One request with its service details and status history. 404 also for a request the caller may not see.",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "{ request, details, history: [{ from, to, at, changedBy (admins only) }] }, history oldest first."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "x-roles": ["customer", "provider", "restaurant", "admin"],
+        "x-guide-tasks": [45],
+        "x-implemented": true
+      }
+    },
+    "/api/v1/requests/{id}/cancel": {
+      "post": {
+        "operationId": "postRequestsByIdCancel",
+        "summary": "Task 123",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer", "ops"],
+        "x-guide-tasks": [123]
+      }
+    },
+    "/api/v1/requests/{id}/cancellation-preview": {
+      "get": {
+        "operationId": "getRequestsByIdCancellationPreview",
+        "summary": "Task 122",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer"],
+        "x-guide-tasks": [122]
+      }
+    },
+    "/api/v1/requests/{id}/complaint": {
+      "post": {
+        "operationId": "postRequestsByIdComplaint",
+        "summary": "Task 127",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer"],
+        "x-guide-tasks": [127]
+      }
+    },
+    "/api/v1/requests/{id}/ratings": {
+      "post": {
+        "operationId": "postRequestsByIdRatings",
+        "summary": "Task 186",
+        "tags": ["m19-ratings-reviews"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer"],
+        "x-guide-tasks": [186]
+      }
+    },
+    "/api/v1/requests/{id}/refunds": {
+      "get": {
+        "operationId": "getRequestsByIdRefunds",
+        "summary": "Task 130",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer", "finance"],
+        "x-guide-tasks": [130]
+      }
+    },
+    "/api/v1/restaurant/earnings": {
+      "get": {
+        "operationId": "getRestaurantEarnings",
+        "summary": "Task 165",
+        "tags": ["m17-earnings-ledger"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [165]
+      }
+    },
+    "/api/v1/restaurant/orders": {
+      "get": {
+        "operationId": "getRestaurantOrders",
+        "summary": "Task 75",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [75]
+      }
+    },
+    "/api/v1/restaurant/orders/{id}/accept": {
+      "post": {
+        "operationId": "postRestaurantOrdersByIdAccept",
+        "summary": "Task 71",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [71]
+      }
+    },
+    "/api/v1/restaurant/orders/{id}/cancel": {
+      "post": {
+        "operationId": "postRestaurantOrdersByIdCancel",
+        "summary": "Task 124",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [124]
+      }
+    },
+    "/api/v1/restaurant/orders/{id}/decline": {
+      "post": {
+        "operationId": "postRestaurantOrdersByIdDecline",
+        "summary": "Task 71",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [71]
+      }
+    },
+    "/api/v1/restaurant/orders/{id}/handover": {
+      "post": {
+        "operationId": "postRestaurantOrdersByIdHandover",
+        "summary": "Task 73",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [73]
+      }
+    },
+    "/api/v1/restaurant/orders/{id}/preparing": {
+      "post": {
+        "operationId": "postRestaurantOrdersByIdPreparing",
+        "summary": "Task 72",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [72]
+      }
+    },
+    "/api/v1/restaurant/orders/{id}/ready": {
+      "post": {
+        "operationId": "postRestaurantOrdersByIdReady",
+        "summary": "Task 72",
+        "tags": ["m08-food-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [72]
+      }
+    },
+    "/api/v1/restaurant/reports/sales": {
+      "get": {
+        "operationId": "getRestaurantReportsSales",
+        "summary": "Task 208",
+        "tags": ["m21-reporting-audit"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [208]
+      }
+    },
+    "/api/v1/restaurants": {
+      "post": {
+        "operationId": "postRestaurants",
+        "summary": "Task 25",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [25]
+      }
+    },
+    "/api/v1/restaurants/me": {
+      "get": {
+        "operationId": "getRestaurantsMe",
+        "summary": "Task 26",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [26]
+      },
+      "patch": {
+        "operationId": "patchRestaurantsMe",
+        "summary": "Task 26",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [26]
+      }
+    },
+    "/api/v1/restaurants/me/categories": {
+      "get": {
+        "operationId": "getRestaurantsMeCategories",
+        "summary": "Task 29",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [29],
+        "x-guide-notes": ["CRUD in the guide: list"]
+      },
+      "post": {
+        "operationId": "postRestaurantsMeCategories",
+        "summary": "Task 29",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [29],
+        "x-guide-notes": ["CRUD in the guide: create"]
+      }
+    },
+    "/api/v1/restaurants/me/categories/{id}": {
+      "delete": {
+        "operationId": "deleteRestaurantsMeCategoriesById",
+        "summary": "Task 29",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [29],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "get": {
+        "operationId": "getRestaurantsMeCategoriesById",
+        "summary": "Task 29",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [29],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "patch": {
+        "operationId": "patchRestaurantsMeCategoriesById",
+        "summary": "Task 29",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [29],
+        "x-guide-notes": ["CRUD in the guide"]
+      }
+    },
+    "/api/v1/restaurants/me/items": {
+      "get": {
+        "operationId": "getRestaurantsMeItems",
+        "summary": "Task 30",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [30],
+        "x-guide-notes": ["CRUD in the guide: list"]
+      },
+      "post": {
+        "operationId": "postRestaurantsMeItems",
+        "summary": "Task 30",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [30],
+        "x-guide-notes": ["CRUD in the guide: create"]
+      }
+    },
+    "/api/v1/restaurants/me/items/{id}": {
+      "delete": {
+        "operationId": "deleteRestaurantsMeItemsById",
+        "summary": "Task 30",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [30],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "get": {
+        "operationId": "getRestaurantsMeItemsById",
+        "summary": "Task 30",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [30],
+        "x-guide-notes": ["CRUD in the guide"]
+      },
+      "patch": {
+        "operationId": "patchRestaurantsMeItemsById",
+        "summary": "Task 30",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [30],
+        "x-guide-notes": ["CRUD in the guide"]
+      }
+    },
+    "/api/v1/restaurants/me/items/{id}/availability": {
+      "patch": {
+        "operationId": "patchRestaurantsMeItemsByIdAvailability",
+        "summary": "Task 31",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [31]
+      }
+    },
+    "/api/v1/restaurants/me/location": {
+      "put": {
+        "operationId": "putRestaurantsMeLocation",
+        "summary": "Task 27",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [27]
+      }
+    },
+    "/api/v1/restaurants/me/media": {
+      "post": {
+        "operationId": "postRestaurantsMeMedia",
+        "summary": "Task 28",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [28]
+      }
+    },
+    "/api/v1/restaurants/me/reviews": {
+      "get": {
+        "operationId": "getRestaurantsMeReviews",
+        "summary": "Task 33",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [33]
+      }
+    },
+    "/api/v1/restaurants/me/visibility": {
+      "put": {
+        "operationId": "putRestaurantsMeVisibility",
+        "summary": "Task 32",
+        "tags": ["m04-restaurant-management"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["restaurant"],
+        "x-guide-tasks": [32]
+      }
+    },
+    "/api/v1/ride/quotes": {
+      "post": {
+        "operationId": "postRideQuotes",
+        "summary": "Task 78",
+        "tags": ["m09-ride-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [78]
+      }
+    },
+    "/api/v1/ride/requests": {
+      "get": {
+        "operationId": "getRideRequests",
+        "summary": "Task 86",
+        "tags": ["m09-ride-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer", "driver"],
+        "x-guide-tasks": [86]
+      },
+      "post": {
+        "operationId": "postRideRequests",
+        "summary": "Task 79",
+        "tags": ["m09-ride-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [79]
+      }
+    },
+    "/api/v1/ride/requests/{id}/driver": {
+      "get": {
+        "operationId": "getRideRequestsByIdDriver",
+        "summary": "Task 81",
+        "tags": ["m09-ride-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer"],
+        "x-guide-tasks": [81]
+      }
+    },
+    "/api/v1/ride/requests/{id}/receipt": {
+      "get": {
+        "operationId": "getRideRequestsByIdReceipt",
+        "summary": "Task 85",
+        "tags": ["m09-ride-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["customer", "driver"],
+        "x-guide-tasks": [85]
+      }
+    },
+    "/api/v1/ride/vehicle-types": {
+      "get": {
+        "operationId": "getRideVehicleTypes",
+        "summary": "Task 77",
+        "tags": ["m09-ride-service"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [77]
+      }
+    },
+    "/api/v1/services": {
+      "get": {
+        "operationId": "getServices",
+        "summary": "Task 36",
+        "tags": ["m05-service-catalogue"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [36]
+      }
+    },
+    "/api/v1/share-links": {
+      "delete": {
+        "operationId": "deleteShareLinks",
+        "summary": "Task 142",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [142]
+      },
+      "post": {
+        "operationId": "postShareLinks",
+        "summary": "Task 142",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer"],
+        "x-guide-tasks": [142]
+      }
+    },
+    "/api/v1/shared/{token}": {
+      "get": {
+        "operationId": "getSharedByToken",
+        "summary": "Task 142",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["public"],
+        "security": [],
+        "x-guide-tasks": [142]
+      }
+    },
+    "/api/v1/sos": {
+      "post": {
+        "operationId": "postSos",
+        "summary": "Task 144",
+        "tags": ["unassigned"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-roles": ["customer", "rider", "driver"],
+        "x-guide-tasks": [144]
+      }
+    },
+    "/api/v1/sos/{id}/locations": {
+      "post": {
+        "operationId": "postSosByIdLocations",
+        "summary": "Task 146",
+        "tags": ["m15-sos-safety"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles": ["owner"],
+        "x-guide-tasks": [146]
+      }
+    },
+    "/api/v1/tracking/{requestId}/eta": {
+      "get": {
+        "operationId": "getTrackingByRequestIdEta",
+        "summary": "Task 137",
+        "tags": ["m14-tracking-maps"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles-missing": true,
+        "x-guide-tasks": [137]
+      }
+    },
+    "/api/v1/tracking/{requestId}/latest": {
+      "get": {
+        "operationId": "getTrackingByRequestIdLatest",
+        "summary": "Task 139",
+        "tags": ["m14-tracking-maps"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles-missing": true,
+        "x-guide-tasks": [139]
+      }
+    },
+    "/api/v1/tracking/{requestId}/route": {
+      "get": {
+        "operationId": "getTrackingByRequestIdRoute",
+        "summary": "Task 138",
+        "tags": ["m14-tracking-maps"],
+        "responses": {
+          "200": {
+            "description": "Success. The response shape is not defined yet."
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-roles-missing": true,
+        "x-guide-tasks": [138]
+      }
+    }
+  },
+  "x-websockets": [
+    {
+      "path": "/api/v1/tracking/{requestId}",
+      "x-roles": ["customer", "restaurant", "ops"],
+      "x-guide-tasks": [136]
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ErrorBody": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "INVALID_STATE",
+              "CONFLICT",
+              "NOT_FOUND",
+              "QUOTE_EXPIRED",
+              "SERVICE_INACTIVE",
+              "PRICING_NOT_CONFIGURED",
+              "OUT_OF_SERVICE_AREA",
+              "VALIDATION_FAILED",
+              "NOT_SIGNED_IN",
+              "FORBIDDEN",
+              "INTERNAL_ERROR"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "PageInfo": {
+        "type": "object",
+        "required": ["page", "pageSize", "total"],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        }
+      }
+    },
+    "parameters": {
+      "Page": {
+        "name": "page",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "An error. `error.code` is one of the codes in the contracts package.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
             }
           }
         }

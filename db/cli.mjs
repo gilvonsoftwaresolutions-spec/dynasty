@@ -1,12 +1,23 @@
-// Usage: node db/cli.mjs create | migrate | seed | reset
-import { createHash } from 'node:crypto';
+// Usage: node db/cli.mjs create | migrate | status | rollback <number> | check | seed | reset
+// The rules are in docs/database.md.
 import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+import { checkMigrations } from './check.mjs';
+import { MigrationError, migrateUp, readMigrations, rollbackTo, status } from './migrations.mjs';
+
+/** Refusals: shown as one plain message, without a stack trace. */
+class Refused extends Error {}
 
 const url = process.env.DATABASE_URL;
-if (!url) throw new Error('DATABASE_URL is not set. Copy .env.example to .env.');
-const database = decodeURIComponent(new URL(url).pathname.slice(1));
-if (!/^[a-z_][a-z0-9_]*$/.test(database)) throw new Error('Unexpected database name');
+let database;
+
+function readDatabaseName() {
+  if (!url) throw new Refused('DATABASE_URL is not set. Copy .env.example to .env.');
+  if (!URL.canParse(url)) throw new Refused('DATABASE_URL is not a database address');
+  database = decodeURIComponent(new URL(url).pathname.slice(1));
+  if (!/^[a-z_][a-z0-9_]*$/.test(database)) throw new Refused('Unexpected database name');
+}
 
 async function connect(connectionString, work) {
   const client = new pg.Client({ connectionString });
@@ -18,29 +29,13 @@ async function connect(connectionString, work) {
   }
 }
 
-const maintenanceUrl = new URL(url);
-maintenanceUrl.pathname = '/postgres';
-const onServer = (work) => connect(maintenanceUrl.href, work);
-
-const sqlFiles = (folder) =>
-  readdirSync(new URL(folder, import.meta.url))
-    .filter((name) => name.endsWith('.sql'))
-    .sort()
-    .map((name) => ({
-      name,
-      sql: readFileSync(new URL(folder + name, import.meta.url), 'utf8').replaceAll('\r\n', '\n'),
-    }));
-
-async function inTransaction(client, work) {
-  await client.query('BEGIN');
-  try {
-    await work();
-    await client.query('COMMIT');
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  }
+function onServer(work) {
+  const maintenanceUrl = new URL(url);
+  maintenanceUrl.pathname = '/postgres';
+  return connect(maintenanceUrl.href, work);
 }
+
+const migrationFiles = () => readMigrations(fileURLToPath(new URL('migrations', import.meta.url)));
 
 async function create() {
   await onServer(async (client) => {
@@ -50,49 +45,52 @@ async function create() {
 }
 
 async function migrate() {
-  await connect(url, async (client) => {
-    // Stops two migration runs from working at the same time.
-    await client.query('SELECT pg_advisory_lock(727274)');
-    await client.query(`CREATE TABLE IF NOT EXISTS schema_migrations (
-      name text PRIMARY KEY,
-      checksum text NOT NULL,
-      applied_at timestamptz NOT NULL DEFAULT now())`);
-    const done = new Map(
-      (await client.query('SELECT name, checksum FROM schema_migrations')).rows.map((r) => [
-        r.name,
-        r.checksum,
-      ]),
-    );
-    for (const { name, sql } of sqlFiles('./migrations/')) {
-      const checksum = createHash('sha256').update(sql).digest('hex');
-      if (done.has(name)) {
-        if (done.get(name) !== checksum) throw new Error(`Applied migration changed: ${name}`);
-        continue;
-      }
-      await inTransaction(client, async () => {
-        await client.query(sql);
-        await client.query('INSERT INTO schema_migrations (name, checksum) VALUES ($1, $2)', [
-          name,
-          checksum,
-        ]);
-      });
-      console.log(`Applied ${name}`);
-    }
-  });
+  const migrations = migrationFiles();
+  await connect(url, (client) => migrateUp(client, migrations, console.log));
 }
 
+async function showStatus() {
+  const migrations = migrationFiles();
+  const rows = await connect(url, (client) => status(client, migrations));
+  for (const { name, state } of rows) console.log(`${name}  ${state}`);
+}
+
+/** For commands that destroy data. */
 function assertDisposable() {
-  const local = ['localhost', '127.0.0.1'].includes(new URL(url).hostname);
+  const { hostname, searchParams } = new URL(url);
+  // `?host=` would connect somewhere other than the address shows.
+  const local = ['localhost', '127.0.0.1'].includes(hostname) && !searchParams.has('host');
   if (!local || !['development', 'test'].includes(process.env.APP_ENV)) {
-    throw new Error('Refused: only allowed on a local development or test database.');
+    throw new Refused('Refused: only allowed on a local development or test database.');
   }
+}
+
+async function rollback(target) {
+  assertDisposable();
+  const migrations = migrationFiles();
+  await connect(url, (client) => rollbackTo(client, migrations, target, console.log));
+}
+
+async function check() {
+  assertDisposable();
+  await checkMigrations(url, migrationFiles(), console.log);
 }
 
 async function seed() {
   assertDisposable();
+  const folder = new URL('seeds/', import.meta.url);
   await connect(url, async (client) => {
-    for (const { name, sql } of sqlFiles('./seeds/')) {
-      await inTransaction(client, () => client.query(sql));
+    for (const name of readdirSync(folder)
+      .filter((f) => f.endsWith('.sql'))
+      .sort()) {
+      await client.query('BEGIN');
+      try {
+        await client.query(readFileSync(new URL(name, folder), 'utf8'));
+        await client.query('COMMIT');
+      } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+      }
       console.log(`Seeded ${name}`);
     }
   });
@@ -106,7 +104,19 @@ async function reset() {
   await seed();
 }
 
-const command = { create, migrate, seed, reset }[process.argv[2]];
-if (!command) throw new Error('Use one of: create, migrate, seed, reset');
-await command();
-console.log('Done');
+const COMMANDS = { create, migrate, status: showStatus, rollback, check, seed, reset };
+
+try {
+  const [name, ...args] = process.argv.slice(2);
+  const wanted = name === 'rollback' ? 1 : 0;
+  if (!Object.hasOwn(COMMANDS, name ?? '') || args.length !== wanted) {
+    throw new Refused('Use one of: create, migrate, status, rollback <number>, check, seed, reset');
+  }
+  readDatabaseName();
+  await COMMANDS[name](...args);
+  console.log('Done');
+} catch (error) {
+  const expected = error instanceof Refused || error instanceof MigrationError;
+  console.error(expected ? error.message : error);
+  process.exitCode = 1;
+}
